@@ -1,19 +1,155 @@
 {
-  "generated_at": "2026-12-01T23:00:01.307Z",
+  "generated_at": "2026-12-02T23:00:01.883Z",
   "machines": [
     {
       "name": "gram-jsong",
       "repos": [
         {
+          "name": "claude-agent",
+          "last_date": "2026-12-03",
+          "last_msg": "did-auth PG: re-review conditions",
+          "branch": "gram-jsong",
+          "activity": [
+            4,
+            4,
+            12,
+            38,
+            20,
+            37,
+            1
+          ],
+          "commits_7d": 125,
+          "commits_30d": 321
+        },
+        {
+          "name": "metadium-attestator",
+          "last_date": "2026-12-02",
+          "last_msg": "Pin PostgreSQL JDBC driver to 42.2.29",
+          "branch": "migration/postgresql",
+          "activity": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "commits_7d": 1,
+          "commits_30d": 1
+        },
+        {
+          "name": "mykeepin-identity-attestator",
+          "last_date": "2026-12-02",
+          "last_msg": "Pin PostgreSQL JDBC driver to 42.2.29",
+          "branch": "migration/postgresql",
+          "activity": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "commits_7d": 1,
+          "commits_30d": 1
+        },
+        {
+          "name": "metadium-explorer-stack",
+          "last_date": "2026-12-02",
+          "last_msg": "chore: front·front-ws Node 24.22.3 → 24.23.0 — 서브모듈 fe #136(d2e3a8b",
+          "branch": "master",
+          "activity": [
+            1,
+            0,
+            0,
+            9,
+            0,
+            1,
+            0
+          ],
+          "commits_7d": 11,
+          "commits_30d": 28
+        },
+        {
+          "name": "meta-auth-service",
+          "last_date": "2026-12-02",
+          "last_msg": "Address PR #5 review: lock path, aa_json upsert on PG, bind LIKE params, NULLS L",
+          "branch": "migration/postgresql",
+          "activity": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          "commits_7d": 5,
+          "commits_30d": 5
+        },
+        {
+          "name": "mykeepin-aa-agecheck",
+          "last_date": "2026-12-02",
+          "last_msg": "Pin PostgreSQL JDBC driver to 42.2.29",
+          "branch": "migration/postgresql",
+          "activity": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "commits_7d": 1,
+          "commits_30d": 1
+        },
+        {
+          "name": "metadium-attestator-zkp",
+          "last_date": "2026-12-02",
+          "last_msg": "Address PR #1 review: validate DB_TYPE, PostgreSQL TLS option, DDL and README",
+          "branch": "migration/postgresql",
+          "activity": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          "commits_7d": 3,
+          "commits_30d": 3
+        },
+        {
+          "name": "gatepass-aa-server",
+          "last_date": "2026-12-02",
+          "last_msg": "Pin PostgreSQL JDBC driver to 42.2.29",
+          "branch": "migration/postgresql",
+          "activity": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "commits_7d": 1,
+          "commits_30d": 1
+        },
+        {
           "name": "jsong1230.github.io",
-          "last_date": "2026-12-01",
+          "last_date": "2026-12-02",
           "last_msg": "Auto-generate daily posts",
           "branch": "main",
           "activity": [
             2,
+            3,
+            3,
             2,
-            3,
-            3,
             2,
             2,
             0
@@ -22,55 +158,38 @@
           "commits_30d": 68
         },
         {
-          "name": "claude-agent",
-          "last_date": "2026-12-01",
-          "last_msg": "log: 12/01 close",
-          "branch": "gram-jsong",
-          "activity": [
-            11,
-            4,
-            4,
-            12,
-            38,
-            20,
-            0
-          ],
-          "commits_7d": 122,
-          "commits_30d": 298
-        },
-        {
           "name": "booksummary",
-          "last_date": "2026-12-01",
-          "last_msg": "feat: 「도시와 그 불확실한 벽」(무라카미 하루키) 제작·업�",
+          "last_date": "2026-12-02",
+          "last_msg": "feat: 「녹나무의 파수꾼」(히가시노 게이고) 제작·업로드",
           "branch": "main",
           "activity": [
-            0,
             1,
             0,
+            1,
             1,
             1,
             1,
             0
           ],
-          "commits_7d": 4,
+          "commits_7d": 5,
           "commits_30d": 30
         },
         {
-          "name": "metadium-explorer-stack",
-          "last_date": "2026-11-30",
-          "last_msg": "chore: 서브모듈을 front-ws PR #40(9fd612c5) 머지본으로 (스크립트�",
+          "name": "cplabs_homepage",
+          "last_date": "2026-12-01",
+          "last_msg": "Update non-major",
           "branch": "master",
           "activity": [
             0,
+            0,
+            0,
+            0,
+            0,
             1,
-            0,
-            0,
-            9,
-            0,
             0
           ],
-          "commits_7d": 11,
-          "commits_30d": 28
+          "commits_7d": 1,
+          "commits_30d": 4
         },
         {
           "name": "validator",
@@ -78,15 +197,15 @@
           "last_msg": "런북: v2.2.5 보류 추가(소장님)",
           "branch": "master",
           "activity": [
-            0,
             1,
+            0,
             0,
             0,
             0,
             0,
             0
           ],
-          "commits_7d": 2,
+          "commits_7d": 1,
           "commits_30d": 4
         },
         {
@@ -107,23 +226,6 @@
           "commits_30d": 8
         },
         {
-          "name": "cplabs_homepage",
-          "last_date": "2026-11-18",
-          "last_msg": "Renovate non-major + next 16.4.5 보안 패치 병합",
-          "branch": "master",
-          "activity": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "commits_7d": 0,
-          "commits_30d": 5
-        },
-        {
           "name": "metadium_homepage",
           "last_date": "2026-11-12",
           "last_msg": "Update non-major",
@@ -138,92 +240,7 @@
             0
           ],
           "commits_7d": 0,
-          "commits_30d": 3
-        },
-        {
-          "name": "meta-auth-service",
-          "last_date": "2026-10-27",
-          "last_msg": "fix(api): replace heapdump native addon with built-in v8.writeHeapSnapshot",
-          "branch": "ops/node22-ubuntu2404",
-          "activity": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "commits_7d": 0,
-          "commits_30d": 0
-        },
-        {
-          "name": "metadium-attestator",
-          "last_date": "2026-10-18",
-          "last_msg": "db: add PostgreSQL driver and make native query portable (current_date)",
-          "branch": "migration/postgresql",
-          "activity": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "commits_7d": 0,
-          "commits_30d": 0
-        },
-        {
-          "name": "mykeepin-identity-attestator",
-          "last_date": "2026-10-18",
-          "last_msg": "db: add PostgreSQL driver",
-          "branch": "migration/postgresql",
-          "activity": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "commits_7d": 0,
-          "commits_30d": 0
-        },
-        {
-          "name": "mykeepin-aa-agecheck",
-          "last_date": "2026-10-18",
-          "last_msg": "db: PostgreSQL variant of insertAccessLog casting elapsed to integer",
-          "branch": "migration/postgresql",
-          "activity": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "commits_7d": 0,
-          "commits_30d": 0
-        },
-        {
-          "name": "gatepass-aa-server",
-          "last_date": "2026-10-18",
-          "last_msg": "db: add PostgreSQL driver and replace MySQL if() with CASE in native queries",
-          "branch": "migration/postgresql",
-          "activity": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "commits_7d": 0,
-          "commits_30d": 0
+          "commits_30d": 1
         },
         {
           "name": "key-backup-server",
@@ -809,21 +826,55 @@
       "name": "mini-jsong",
       "repos": [
         {
+          "name": "Carebit",
+          "last_date": "2026-12-02",
+          "last_msg": "Remove CLAUDE.md (gstack skill routing only)",
+          "branch": "master",
+          "activity": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "commits_7d": 1,
+          "commits_30d": 1
+        },
+        {
+          "name": "meta-zkbridge",
+          "last_date": "2026-12-02",
+          "last_msg": "Remove gstack skill routing from CLAUDE.md",
+          "branch": "main",
+          "activity": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "commits_7d": 1,
+          "commits_30d": 1
+        },
+        {
           "name": "claude-agent",
-          "last_date": "2026-12-01",
-          "last_msg": "log/notes 2026-12-01: business meeting notes, relays, megazone credit reply, bri",
+          "last_date": "2026-12-02",
+          "last_msg": "log 2026-12-02: handover snapshot",
           "branch": "mini-jsong",
           "activity": [
-            10,
             1,
             2,
             1,
             2,
             11,
-            2
+            2,
+            5
           ],
-          "commits_7d": 29,
-          "commits_30d": 102
+          "commits_7d": 24,
+          "commits_30d": 99
         },
         {
           "name": "life",
@@ -835,8 +886,8 @@
             0,
             0,
             0,
-            0,
             3,
+            0,
             0
           ],
           "commits_7d": 3,
@@ -949,23 +1000,6 @@
           "last_date": "2026-08-31",
           "last_msg": "Record payer-side CE block: gap remeasurement needs Megazone report or payer set",
           "branch": "master",
-          "activity": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "commits_7d": 0,
-          "commits_30d": 0
-        },
-        {
-          "name": "meta-zkbridge",
-          "last_date": "2026-08-28",
-          "last_msg": "fix(scripts): 배포 스크립트 SSH 키를 삭제된 마스터 키(aws-jsong-n",
-          "branch": "main",
           "activity": [
             0,
             0,
@@ -1170,23 +1204,6 @@
           "last_date": "2026-04-17",
           "last_msg": "chore: skeleton — 격리 원칙 + infra-only compose + preflight",
           "branch": "main",
-          "activity": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "commits_7d": 0,
-          "commits_30d": 0
-        },
-        {
-          "name": "Carebit",
-          "last_date": "2026-04-16",
-          "last_msg": "feat: polished UX — history, alert ack, hands-free chat, auto-refresh",
-          "branch": "master",
           "activity": [
             0,
             0,
