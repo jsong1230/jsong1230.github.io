@@ -1,25 +1,76 @@
 {
-  "generated_at": "2026-12-02T23:00:01.883Z",
+  "generated_at": "2026-12-03T23:00:01.425Z",
   "machines": [
     {
       "name": "gram-jsong",
       "repos": [
         {
+          "name": "metadium-attestator-zkp",
+          "last_date": "2026-12-03",
+          "last_msg": "Read DB_SSL only for PostgreSQL; README TLS guidance; create schema in PG DDL",
+          "branch": "migration/postgresql",
+          "activity": [
+            0,
+            0,
+            0,
+            0,
+            3,
+            1,
+            0
+          ],
+          "commits_7d": 4,
+          "commits_30d": 4
+        },
+        {
+          "name": "jsong1230.github.io",
+          "last_date": "2026-12-03",
+          "last_msg": "Auto-generate daily posts",
+          "branch": "main",
+          "activity": [
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            0
+          ],
+          "commits_7d": 16,
+          "commits_30d": 68
+        },
+        {
           "name": "claude-agent",
           "last_date": "2026-12-03",
-          "last_msg": "did-auth PG: re-review conditions",
+          "last_msg": "security directive: infra start plan, exposure scan",
           "branch": "gram-jsong",
           "activity": [
-            4,
             4,
             12,
             38,
             20,
             37,
-            1
+            15,
+            0
           ],
-          "commits_7d": 125,
-          "commits_30d": 321
+          "commits_7d": 130,
+          "commits_30d": 308
+        },
+        {
+          "name": "booksummary",
+          "last_date": "2026-12-03",
+          "last_msg": "feat: 「떨림과 울림」(김상욱) 제작·업로드",
+          "branch": "main",
+          "activity": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "commits_7d": 6,
+          "commits_30d": 31
         },
         {
           "name": "metadium-attestator",
@@ -31,8 +82,8 @@
             0,
             0,
             0,
-            0,
             1,
+            0,
             0
           ],
           "commits_7d": 1,
@@ -48,8 +99,8 @@
             0,
             0,
             0,
-            0,
             1,
+            0,
             0
           ],
           "commits_7d": 1,
@@ -61,12 +112,12 @@
           "last_msg": "chore: front·front-ws Node 24.22.3 → 24.23.0 — 서브모듈 fe #136(d2e3a8b",
           "branch": "master",
           "activity": [
-            1,
             0,
             0,
             9,
             0,
             1,
+            0,
             0
           ],
           "commits_7d": 11,
@@ -82,8 +133,8 @@
             0,
             0,
             0,
-            0,
             5,
+            0,
             0
           ],
           "commits_7d": 5,
@@ -99,29 +150,12 @@
             0,
             0,
             0,
-            0,
             1,
+            0,
             0
           ],
           "commits_7d": 1,
           "commits_30d": 1
-        },
-        {
-          "name": "metadium-attestator-zkp",
-          "last_date": "2026-12-02",
-          "last_msg": "Address PR #1 review: validate DB_TYPE, PostgreSQL TLS option, DDL and README",
-          "branch": "migration/postgresql",
-          "activity": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            3,
-            0
-          ],
-          "commits_7d": 3,
-          "commits_30d": 3
         },
         {
           "name": "gatepass-aa-server",
@@ -133,46 +167,12 @@
             0,
             0,
             0,
-            0,
             1,
+            0,
             0
           ],
           "commits_7d": 1,
           "commits_30d": 1
-        },
-        {
-          "name": "jsong1230.github.io",
-          "last_date": "2026-12-02",
-          "last_msg": "Auto-generate daily posts",
-          "branch": "main",
-          "activity": [
-            2,
-            3,
-            3,
-            2,
-            2,
-            2,
-            0
-          ],
-          "commits_7d": 16,
-          "commits_30d": 68
-        },
-        {
-          "name": "booksummary",
-          "last_date": "2026-12-02",
-          "last_msg": "feat: 「녹나무의 파수꾼」(히가시노 게이고) 제작·업로드",
-          "branch": "main",
-          "activity": [
-            1,
-            0,
-            1,
-            1,
-            1,
-            1,
-            0
-          ],
-          "commits_7d": 5,
-          "commits_30d": 30
         },
         {
           "name": "cplabs_homepage",
@@ -184,8 +184,8 @@
             0,
             0,
             0,
-            0,
             1,
+            0,
             0
           ],
           "commits_7d": 1,
@@ -197,7 +197,7 @@
           "last_msg": "런북: v2.2.5 보류 추가(소장님)",
           "branch": "master",
           "activity": [
-            1,
+            0,
             0,
             0,
             0,
@@ -223,7 +223,7 @@
             0
           ],
           "commits_7d": 0,
-          "commits_30d": 8
+          "commits_30d": 7
         },
         {
           "name": "metadium_homepage",
@@ -836,8 +836,8 @@
             0,
             0,
             0,
-            0,
-            1
+            1,
+            0
           ],
           "commits_7d": 1,
           "commits_30d": 1
@@ -853,8 +853,8 @@
             0,
             0,
             0,
-            0,
-            1
+            1,
+            0
           ],
           "commits_7d": 1,
           "commits_30d": 1
@@ -865,16 +865,16 @@
           "last_msg": "log 2026-12-02: handover snapshot",
           "branch": "mini-jsong",
           "activity": [
-            1,
             2,
             1,
             2,
             11,
             2,
-            5
+            5,
+            0
           ],
-          "commits_7d": 24,
-          "commits_30d": 99
+          "commits_7d": 23,
+          "commits_30d": 93
         },
         {
           "name": "life",
@@ -885,8 +885,8 @@
             0,
             0,
             0,
-            0,
             3,
+            0,
             0,
             0
           ],
