@@ -1,0 +1,74 @@
+---
+title: "PostgreSQL 마이그레이션: TLS 설정 최적화와 안정적인 롤백 전략 구현기"
+date: "2026-12-03"
+lang: ko
+excerpt: "[Dev Log] 데이터베이스 마이그레이션의 디테일: PostgreSQL TLS 설정과 롤백 전략  안녕하세요, 씨피랩스 CTO 송주한(Jeffrey)입니다.  최근 저희 팀은 서비스 안정성과 확장성을 위해 기존 MySQL 기반의 데이터베이스를 PostgreSQL로 전..."
+---
+
+# [Dev Log] 데이터베이스 마이그레이션의 디테일: PostgreSQL TLS 설정과 롤백 전략
+
+안녕하세요, 씨피랩스 CTO 송주한(Jeffrey)입니다.
+
+최근 저희 팀은 서비스 안정성과 확장성을 위해 기존 MySQL 기반의 데이터베이스를 PostgreSQL로 전환하는 작업을 진행하고 있습니다. 단순히 DB 엔진을 바꾸는 것을 넘어, 운영 환경의 보안 요구사항(TLS/SSL)을 충족하면서도 장애 발생 시 즉각적인 롤백이 가능하도록 설계하는 것이 이번 작업의 핵심이었습니다.
+
+오늘은 그 과정 중 `metadium-attestator-zkp` 서비스에서 해결한 DB 연결 설정 최적화와 기술적 결정 사항들을 공유해보고자 합니다.
+
+---
+
+### 1. 문제 상황: "설정의 간섭"과 롤백의 위험성
+
+기존 코드에서는 DB 타입(`DB_TYPE`)에 관계없이 SSL 관련 설정(`DB_SSL`, `DB_SSL_CA`)을 읽어 들였습니다. 이 방식은 언뜻 문제가 없어 보이지만, 실제 운영 환경에서 **롤백**을 수행할 때 치명적인 문제가 될 수 있습니다.
+
+만약 PostgreSQL로 전환했다가 문제가 생겨 다시 MySQL로 롤백해야 하는 상황이라고 가정해 봅시다. 이때 `.env` 파일에서 `DB_TYPE=mysql`로만 변경하고 `DB_SSL=verify` 설정을 그대로 두었다면, 애플리케이션은 MySQL 연결 시도 중 불필요한 SSL 인증서 검증 로직을 타게 되어 기동에 실패할 가능성이 큽니다.
+
+### 2. 기술적 결정: 조건부 설정 로드 (Conditional Configuration)
+
+저는 이 문제를 해결하기 위해 **"필요한 시점에만 설정을 읽는다"**는 원칙을 적용했습니다. SSL 설정 검증 로직을 별도의 함수(`buildPgSsl`)로 분리하고, 오직 `DB_TYPE`이 `postgres`일 때만 이 함수가 호출되도록 구조를 변경했습니다.
+
+**코드 변경의 핵심 포인트:**
+
+```typescript
+// src/database/database.module.ts
+
+function buildPgSsl(configService: ConfigService): false | { rejectUnauthorized: boolean; ca?: string } {
+  const sslMode = configService.get<string>('DB_SSL', 'require');
+  // ... (검증 로직)
+  if (sslMode === 'off') return false;
+  if (sslMode === 'require') return { rejectUnauthorized: false };
+  
+  const caPath = configService.get<string>('DB_SSL_CA');
+  if (!caPath) {
+    throw new Error('DB_SSL=verify requires DB_SSL_CA (path to the RDS CA bundle)');
+  }
+  return { rejectUnauthorized: true, ca: readFileSync(caPath, 'utf8') };
+}
+
+// ... buildDbOptions 내부
+const isPostgres = dbType === 'postgres';
+// ...
+ssl: isPostgres ? buildPgSsl(configService) : undefined, 
+```
+
+이렇게 변경함으로써 얻은 이점은 명확합니다.
+1. **롤백 안전성:** `DB_TYPE`만 `mysql`로 되돌리면, 남아있는 SSL 설정값들이 무엇이든 상관없이 안전하게 기동됩니다.
+2. **명시적 에러 핸들링:** `verify` 모드임에도 CA 경로가 누락된 경우, 런타임에 모호한 연결 에러가 발생하는 대신 명확한 `Error` 메시지를 던져 설정 오류를 즉시 파악할 수 있게 했습니다.
+
+### 3. 인프라 디테일: Schema 관리와 TLS 가이드
+
+코드 외에도 운영 안정성을 위해 두 가지를 더 보완했습니다.
+
+첫째, PostgreSQL DDL에 `CREATE SCHEMA IF NOT EXISTS attestator;`를 추가했습니다. MySQL과 달리 PostgreSQL은 스키마 개념이 중요하며, 자동화된 배포 과정에서 스키마 존재 여부를 먼저 확인하는 것이 안전하기 때문입니다.
+
+둘째, README에 운영 환경(RDS)을 위한 구체적인 TLS 가이드를 추가했습니다. 
+- **운영:** `DB_SSL=verify` + CA 번들 마운트 + RDS 엔드포인트 사용
+- **로컬:** `DB_SSL=off` 
+이처럼 환경별 명확한 기준을 제시하여 설정 실수로 인한 다운타임을 방지하고자 했습니다.
+
+### 4. 마치며: 엔지니어로서의 인사이트
+
+이번 작업을 통해 다시 한번 느낀 점은 **"해피 패스(Happy Path)보다 엣지 케이스와 실패 경로(Failure Path)를 설계하는 것이 더 중요하다"**는 것입니다. 기능이 정상 동작하게 만드는 것은 기본입니다. 하지만 진정한 시니어 엔지니어의 역량은 '문제가 생겼을 때 얼마나 쉽고 안전하게 되돌릴 수 있는가'를 설계하는 디테일에서 결정된다고 생각합니다.
+
+작은 설정 로직 하나가 운영 단계에서의 심리적 안정감과 시스템의 복구 탄력성(Resilience)을 결정짓는 법이니까요.
+
+---
+**Jeffrey's Tech Stack today:** `NestJS`, `TypeORM`, `PostgreSQL`, `AWS RDS`, `TLS/SSL`

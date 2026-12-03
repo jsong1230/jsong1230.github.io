@@ -1,0 +1,56 @@
+---
+title: "Engineering Log: Strengthening Database Migration Safety and TLS Configuration"
+date: "2026-12-03"
+lang: en
+excerpt: "Engineering Log: Strengthening Database Migration Safety and TLS Configuration  As we push forward with the migration of our identity authentication d..."
+---
+
+# Engineering Log: Strengthening Database Migration Safety and TLS Configuration
+
+As we push forward with the migration of our identity authentication databases from MySQL to PostgreSQL, the focus has shifted from "making it work" to "making it production-ready and resilient." Today's work centered on refining the `metadium-attestator-zkp` service and conducting a rigorous re-review of the migration conditions for the broader `did-auth` ecosystem.
+
+## Solving the "Rollback Safety" Problem
+
+One of the most critical aspects of any infrastructure migration is the rollback strategy. In a previous iteration of the `metadium-attestator-zkp` service, the logic for reading SSL configurations was executed regardless of the selected database type. 
+
+This created a potential failure point: if an engineer attempted to roll back to MySQL by simply changing `DB_TYPE=mysql`, but left `DB_SSL=verify` in the environment variables, the application would still attempt to validate the SSL CA bundle. If that bundle was missing or invalid in the MySQL environment, the service would fail to start—effectively breaking the rollback mechanism.
+
+### Technical Decision: Conditional Configuration Loading
+
+I refactored the database module to encapsulate SSL logic into a dedicated helper function, `buildPgSsl`. Now, the application only evaluates and validates SSL settings if `DB_TYPE` is explicitly set to `postgres`.
+
+```typescript
+// src/database/database.module.ts
+
+function buildPgSsl(configService: ConfigService): false | { rejectUnauthorized: boolean; ca?: string } {
+  const sslMode = configService.get<string>('DB_SSL', 'require');
+  // ... validation logic ...
+  if (sslMode === 'off') return false;
+  if (sslMode === 'require') return { rejectUnauthorized: false };
+  
+  const caPath = configService.get<string>('DB_SSL_CA');
+  if (!caPath) {
+    throw new Error('DB_SSL=verify requires DB_SSL_CA (path to the RDS CA bundle)');
+  }
+  return { rejectUnauthorized: true, ca: readFileSync(caPath, 'utf8') };
+}
+```
+
+By moving this into a conditional branch within `buildDbOptions`, I ensured that MySQL mode remains completely agnostic of PostgreSQL's TLS requirements. This "fail-safe" approach is a habit I've developed over 20 years of engineering: **never let a new feature's configuration break the old feature's stability.**
+
+## Refining the Migration Blueprint
+
+Beyond the code, I spent significant time reviewing the migration conditions for several core services (`gatepass-aa-server`, `meta-auth-service`, etc.). 
+
+The transition to PostgreSQL isn't just about changing a driver; it's about handling the fundamental differences in how these databases treat data. A key point of discussion was the use of `citext` (case-insensitive text) to mimic MySQL's default case-insensitive collation. 
+
+### Key Insights from the Review:
+1.  **The `citext` Trap:** It's not enough to just change a column to `citext`. If you join a `citext` column with a `varchar` column, PostgreSQL reverts to a standard text comparison, which is case-sensitive. I've updated the runbook to ensure *all* related columns in joins and `LIKE` clauses are converted to `citext`.
+2.  **Driver Vulnerabilities:** We identified that while `pgjdbc 42.2.29` was initially pinned for stability, newer CVEs suggest moving to `42.7.15`. Security cannot be an afterthought in Web3/DID infrastructure.
+3.  **Schema Initialization:** I added `CREATE SCHEMA IF NOT EXISTS attestator;` to the DDL. While it seems trivial, ensuring the schema exists before table creation prevents deployment failures in automated CI/CD pipelines.
+
+## Final Thoughts
+
+Migration is often viewed as a chore, but it's actually one of the best times to audit technical debt. By forcing a review of every native query and configuration parameter, we are not just changing a database; we are hardening the entire identity layer of the CPLABS ecosystem.
+
+The goal is a "zero-friction" cutover where the only thing the operator does is update the `.env` file and restart the container. Today's changes bring us one step closer to that reality.
