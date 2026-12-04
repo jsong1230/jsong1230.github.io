@@ -1,34 +1,34 @@
 {
-  "generated_at": "2026-12-03T23:00:01.425Z",
+  "generated_at": "2026-12-04T23:00:01.092Z",
   "machines": [
     {
       "name": "gram-jsong",
       "repos": [
         {
-          "name": "metadium-attestator-zkp",
-          "last_date": "2026-12-03",
-          "last_msg": "Read DB_SSL only for PostgreSQL; README TLS guidance; create schema in PG DDL",
-          "branch": "migration/postgresql",
+          "name": "claude-agent",
+          "last_date": "2026-12-05",
+          "last_msg": "log: Megazone stakehouse root reply received",
+          "branch": "gram-jsong",
           "activity": [
-            0,
-            0,
-            0,
-            0,
-            3,
-            1,
-            0
+            12,
+            38,
+            20,
+            37,
+            15,
+            7,
+            1
           ],
-          "commits_7d": 4,
-          "commits_30d": 4
+          "commits_7d": 134,
+          "commits_30d": 311
         },
         {
           "name": "jsong1230.github.io",
-          "last_date": "2026-12-03",
+          "last_date": "2026-12-04",
           "last_msg": "Auto-generate daily posts",
           "branch": "main",
           "activity": [
             3,
-            3,
+            2,
             2,
             2,
             2,
@@ -39,29 +39,12 @@
           "commits_30d": 68
         },
         {
-          "name": "claude-agent",
-          "last_date": "2026-12-03",
-          "last_msg": "security directive: infra start plan, exposure scan",
-          "branch": "gram-jsong",
-          "activity": [
-            4,
-            12,
-            38,
-            20,
-            37,
-            15,
-            0
-          ],
-          "commits_7d": 130,
-          "commits_30d": 308
-        },
-        {
           "name": "booksummary",
-          "last_date": "2026-12-03",
-          "last_msg": "feat: 「떨림과 울림」(김상욱) 제작·업로드",
+          "last_date": "2026-12-04",
+          "last_msg": "feat: 「모래의 여자」(아베 고보) 제작·업로드",
           "branch": "main",
           "activity": [
-            0,
+            1,
             1,
             1,
             1,
@@ -73,6 +56,23 @@
           "commits_30d": 31
         },
         {
+          "name": "metadium-attestator-zkp",
+          "last_date": "2026-12-03",
+          "last_msg": "Read DB_SSL only for PostgreSQL; README TLS guidance; create schema in PG DDL",
+          "branch": "migration/postgresql",
+          "activity": [
+            0,
+            0,
+            0,
+            3,
+            1,
+            0,
+            0
+          ],
+          "commits_7d": 4,
+          "commits_30d": 4
+        },
+        {
           "name": "metadium-attestator",
           "last_date": "2026-12-02",
           "last_msg": "Pin PostgreSQL JDBC driver to 42.2.29",
@@ -81,8 +81,8 @@
             0,
             0,
             0,
-            0,
             1,
+            0,
             0,
             0
           ],
@@ -98,8 +98,8 @@
             0,
             0,
             0,
-            0,
             1,
+            0,
             0,
             0
           ],
@@ -113,15 +113,15 @@
           "branch": "master",
           "activity": [
             0,
-            0,
             9,
             0,
             1,
             0,
+            0,
             0
           ],
-          "commits_7d": 11,
-          "commits_30d": 28
+          "commits_7d": 10,
+          "commits_30d": 26
         },
         {
           "name": "meta-auth-service",
@@ -132,8 +132,8 @@
             0,
             0,
             0,
-            0,
             5,
+            0,
             0,
             0
           ],
@@ -149,8 +149,8 @@
             0,
             0,
             0,
-            0,
             1,
+            0,
             0,
             0
           ],
@@ -166,8 +166,8 @@
             0,
             0,
             0,
-            0,
             1,
+            0,
             0,
             0
           ],
@@ -183,8 +183,8 @@
             0,
             0,
             0,
-            0,
             1,
+            0,
             0,
             0
           ],
@@ -205,8 +205,8 @@
             0,
             0
           ],
-          "commits_7d": 1,
-          "commits_30d": 4
+          "commits_7d": 0,
+          "commits_30d": 3
         },
         {
           "name": "heritageradio",
@@ -223,7 +223,7 @@
             0
           ],
           "commits_7d": 0,
-          "commits_30d": 7
+          "commits_30d": 6
         },
         {
           "name": "metadium_homepage",
@@ -835,8 +835,8 @@
             0,
             0,
             0,
-            0,
             1,
+            0,
             0
           ],
           "commits_7d": 1,
@@ -852,8 +852,8 @@
             0,
             0,
             0,
-            0,
             1,
+            0,
             0
           ],
           "commits_7d": 1,
@@ -865,15 +865,15 @@
           "last_msg": "log 2026-12-02: handover snapshot",
           "branch": "mini-jsong",
           "activity": [
-            2,
             1,
             2,
             11,
             2,
             5,
+            0,
             0
           ],
-          "commits_7d": 23,
+          "commits_7d": 21,
           "commits_30d": 93
         },
         {
@@ -884,8 +884,8 @@
           "activity": [
             0,
             0,
-            0,
             3,
+            0,
             0,
             0,
             0
