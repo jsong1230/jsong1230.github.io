@@ -1,0 +1,45 @@
+---
+title: "Balancing Infrastructure Migration and Automation: A CTO's Engineering Log"
+date: "2026-12-04"
+lang: en
+excerpt: "Engineering Log: Balancing Infrastructure Migration and Automation  As a CTO, my day is rarely spent on a single task. It is usually a juggle between ..."
+---
+
+# Engineering Log: Balancing Infrastructure Migration and Automation
+
+As a CTO, my day is rarely spent on a single task. It is usually a juggle between high-level architectural decisions, mentoring, and the "deep work" of engineering. Today was a prime example of this duality. While my git commits might look like simple data updates, they reflect a broader narrative of infrastructure migration and the pursuit of operational efficiency.
+
+### The Core Challenge: Database Migration and Security
+
+Looking at the updates in the `metadium-attestator-zkp` repository, the focus has been heavily on the migration to PostgreSQL. 
+
+```json
+"name": "metadium-attestator-zkp",
+"last_msg": "Read DB_SSL only for PostgreSQL; README TLS guidance; create schema in PG DDL",
+"branch": "migration/postgresql"
+```
+
+When moving a production-grade system to PostgreSQL, the primary concern isn't just the schema—it's the security layer. I spent a significant portion of my time refining how we handle `DB_SSL` and TLS guidance. In a Web3 and DID (Decentralized Identity) environment, the integrity and confidentiality of the data pipeline are non-negotiable. 
+
+The technical decision here was to explicitly decouple SSL configurations to ensure that PostgreSQL connections are encrypted by default, preventing man-in-the-middle attacks during the attestation process. Writing clear DDL (Data Definition Language) scripts is a tedious but critical step; if the schema is flawed at the start, the technical debt compounds exponentially as the project scales.
+
+### Scaling Intelligence: The Claude-Agent and Automation
+
+Parallel to the infrastructure work, I've been pushing the boundaries of AI-driven development with the `claude-agent`. The commit history shows a massive spike in activity—over 130 commits in the last 7 days.
+
+The most interesting part of today's shift was the move toward a "security directive" for infrastructure planning and exposure scanning. We are moving beyond simple code generation and into the realm of **AI-driven infrastructure auditing**. By automating the scan for potential exposures, we reduce the human error factor that often leads to critical vulnerabilities in cloud environments.
+
+### The Philosophy of the "Dashboard"
+
+Finally, the commit to `jsong1230.github.io` might seem like a "chore," but for me, the dashboard is a tool for cognitive reflection. By tracking activity across various repositories—from ZKP attestators to book summaries—I can visualize where my intellectual energy is being spent.
+
+Whether it is updating Node.js versions for the frontend or refining a ZKP circuit, the common thread is **stability**. My experience at CPLABS has taught me that the most sophisticated feature is worthless if the underlying infrastructure is brittle.
+
+### Final Insights
+
+Today's work reminds me that a CTO's role is to bridge the gap between the "ideal" architecture and the "practical" implementation. 
+
+1. **Security is not a feature; it's a foundation.** Whether it's PostgreSQL TLS or AI exposure scans, security must be baked into the commit, not added as a layer at the end.
+2. **Automation is the only way to scale.** Managing multiple high-complexity projects requires robust automation (like the daily post generation and AI agents) to free up mental bandwidth for architectural problem-solving.
+
+As I close the day, the focus remains clear: build secure, scalable, and automated systems that allow the team to innovate without fear of infrastructure collapse.
