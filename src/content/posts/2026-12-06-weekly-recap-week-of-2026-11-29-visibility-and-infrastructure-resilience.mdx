@@ -1,0 +1,59 @@
+---
+title: "Week of 2026-11-29: Visibility and Infrastructure Resilience"
+date: "2026-12-06"
+lang: en
+excerpt: "Weekly Retrospective: The Architecture of Visibility and Infrastructure Resilience **Date Range:** 2026-11-29 to 2026-12-06 **Author:** Jeffrey Joo-Ha..."
+tags: ["weekly-recap"]
+---
+
+# Weekly Retrospective: The Architecture of Visibility and Infrastructure Resilience
+**Date Range:** 2026-11-29 to 2026-12-06
+**Author:** Jeffrey Joo-Han Song
+
+As I look back on the past week, a recurring theme has dominated both my high-level architectural decisions and my daily engineering habits: **Visibility.** 
+
+In the intersection of Web3, Decentralized Identity (DID), and AI, the complexity of the stack often masks the true state of progress. Whether it is tracking my own development velocity across multiple polyglot repositories or ensuring the safety of a production database migration, the goal remains the same: eliminating "blind spots." This week was a balancing act between the "deep work" of infrastructure hardening and the "meta-work" of maintaining operational transparency.
+
+### What Was Worked On
+
+The week's efforts were split between three primary pillars:
+
+**1. Infrastructure Migration & Security (The `metadium-attestator-zkp` Service)**
+A significant portion of my technical focus was dedicated to the migration of identity authentication databases from MySQL to PostgreSQL. This wasn't merely a data transfer but a refinement of production resilience. Key updates included:
+*   **Conditional TLS Logic:** I refined the service to read `DB_SSL` configurations exclusively for PostgreSQL. This prevents unnecessary failure points and ensures that the system doesn't attempt to apply PostgreSQL-specific SSL logic to other database types during transition or rollback.
+*   **Schema Hardening:** I focused on creating precise schemas within the PG DDL to ensure data integrity during the shift.
+*   **Rollback Safety:** I conducted a rigorous review of migration conditions to ensure that we can revert without data loss or service interruption.
+
+**2. Operational Forensics & Cloud Governance**
+I spent time tackling the "forensic" side of CTO work—specifically regarding AWS root account recovery and email routing logic. Navigating legacy root credentials in a corporate environment like **CPLABS** often reveals gaps in administrative visibility. Resolving these access puzzles is critical for maintaining the security and sovereignty of our cloud infrastructure.
+
+**3. Engineering Telemetry (The Developer Dashboard)**
+Throughout the week, I maintained my personal engineering dashboard (`dashboard.json`). While these appear as "chore" commits, they serve as a telemetry system for my own productivity. By tracking the "pulse" of various repositories—from AI agents to blockchain infrastructure—I can visualize my momentum and ensure that no project enters the "silent middle" of stagnation.
+
+### Key Technical Insights
+
+*   **The Danger of "Silence":** In complex systems, silence is rarely a sign of stability; it is often a sign of a lack of observability. Whether it's a missing root reset email or a silent failure in a DB migration, visibility is the primary currency of progress.
+*   **Decoupling Configuration from Environment:** The work on the `metadium-attestator-zkp` service reinforced the importance of strict conditional configuration. By ensuring that SSL logic is tied specifically to the database driver in use, we reduce the surface area for configuration errors.
+*   **Polyglot Momentum:** Managing multiple domains (AI, DID, Web3) requires a different mental model than focusing on a single stack. Automated observability (like my dashboard) is the only way to maintain a high-level view of velocity without adding significant cognitive overhead.
+
+### Looking Ahead
+
+As we move into the next sprint, the priority remains the stability of the `did-auth` ecosystem. Now that the PostgreSQL migration logic is more resilient, the focus will shift toward final validation and the full deprecation of the legacy MySQL instances.
+
+Furthermore, I intend to further automate the data pipeline for my engineering dashboard. The goal is to move from manual `json` updates to a more automated system that pulls directly from git metadata, turning my "engineering pulse" into a truly real-time observability tool.
+
+In the world of Web3 and AI, the pace is relentless. The only way to stay ahead is to ensure that you can see exactly where you are standing.
+
+---
+
+### This week's posts
+
+- [The Rhythm of Development: Reflecting on My Engineering Dashboard](/writing/2026-11-29-the-rhythm-of-development-reflecting-on-my-engineering-dashboard)
+- [Week of 2026-11-22: The Discipline of Observability](/writing/2026-11-29-weekly-recap-week-of-2026-11-22-the-discipline-of-observability)
+- [The Art of Automation: Maintaining a Living Developer Dashboard](/writing/2026-11-30-the-art-of-automation-maintaining-a-living-developer-dashboard)
+- [Maintaining the Pulse: The Importance of Engineering Visibility](/writing/2026-12-01-maintaining-the-pulse-the-importance-of-engineering-visibility)
+- [Maintaining the Pulse: The Value of Engineering Visibility](/writing/2026-12-02-maintaining-the-pulse-the-value-of-engineering-visibility)
+- [Engineering Log: Strengthening Database Migration Safety and TLS Configuration](/writing/2026-12-03-engineering-log-strengthening-database-migration-safety-and-tls-configuration)
+- [Balancing Infrastructure Migration and Automation: A CTO's Engineering Log](/writing/2026-12-04-balancing-infrastructure-migration-and-automation-a-ctos-engineering-log)
+- [Engineering Log: Streamlining Infrastructure Access and Data Visibility](/writing/2026-12-05-engineering-log-streamlining-infrastructure-access-and-data-visibility)
+- [The Art of Continuous Visibility: Maintaining the Engineering Dashboard](/writing/2026-12-06-the-art-of-continuous-visibility-maintaining-the-engineering-dashboard)
