@@ -1,9 +1,77 @@
 {
-  "generated_at": "2026-12-07T23:00:01.882Z",
+  "generated_at": "2026-12-08T23:00:01.112Z",
   "machines": [
     {
       "name": "gram-jsong",
       "repos": [
+        {
+          "name": "metadium-explorer-stack",
+          "last_date": "2026-12-09",
+          "last_msg": "fix(nginx): 토큰 정보 수정·EOA 이름표 임시 차단 해제 — backend",
+          "branch": "master",
+          "activity": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            4,
+            2
+          ],
+          "commits_7d": 8,
+          "commits_30d": 33
+        },
+        {
+          "name": "claude-agent",
+          "last_date": "2026-12-09",
+          "last_msg": "Temp/test SG rule sweep across 8 accounts; ask owner about overdue temp SSH",
+          "branch": "gram-jsong",
+          "activity": [
+            15,
+            7,
+            2,
+            6,
+            27,
+            28,
+            4
+          ],
+          "commits_7d": 126,
+          "commits_30d": 347
+        },
+        {
+          "name": "booksummary",
+          "last_date": "2026-12-09",
+          "last_msg": "feat: 「52헤르츠 고래들」(마치다 소노코) 제작·업로드",
+          "branch": "main",
+          "activity": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            0,
+            1
+          ],
+          "commits_7d": 8,
+          "commits_30d": 28
+        },
+        {
+          "name": "jsong1230.github.io",
+          "last_date": "2026-12-08",
+          "last_msg": "Auto-generate daily posts",
+          "branch": "main",
+          "activity": [
+            2,
+            2,
+            3,
+            3,
+            3,
+            2,
+            0
+          ],
+          "commits_7d": 17,
+          "commits_30d": 69
+        },
         {
           "name": "heritageradio",
           "last_date": "2026-12-07",
@@ -14,8 +82,8 @@
             0,
             0,
             0,
-            0,
             2,
+            0,
             0
           ],
           "commits_7d": 2,
@@ -31,8 +99,8 @@
             0,
             0,
             0,
-            0,
             1,
+            0,
             0
           ],
           "commits_7d": 1,
@@ -48,80 +116,12 @@
             0,
             0,
             0,
-            0,
             2,
+            0,
             0
           ],
           "commits_7d": 2,
           "commits_30d": 5
-        },
-        {
-          "name": "metadium-explorer-stack",
-          "last_date": "2026-12-07",
-          "last_msg": "chore: 서브모듈을 front-ws PR #43(2e68a048)·#31(6c57a656) 머지본으로 ",
-          "branch": "master",
-          "activity": [
-            1,
-            0,
-            0,
-            0,
-            0,
-            1,
-            0
-          ],
-          "commits_7d": 2,
-          "commits_30d": 27
-        },
-        {
-          "name": "jsong1230.github.io",
-          "last_date": "2026-12-07",
-          "last_msg": "Point Web2X link to cplabs.io (web2x.io domain lapsed)",
-          "branch": "main",
-          "activity": [
-            2,
-            2,
-            2,
-            3,
-            3,
-            3,
-            0
-          ],
-          "commits_7d": 17,
-          "commits_30d": 70
-        },
-        {
-          "name": "claude-agent",
-          "last_date": "2026-12-07",
-          "last_msg": "Revoke 424 stale-IP rules in unattached SGs (backup kept); fail-closed revalidat",
-          "branch": "gram-jsong",
-          "activity": [
-            37,
-            15,
-            7,
-            2,
-            6,
-            27,
-            0
-          ],
-          "commits_7d": 114,
-          "commits_30d": 318
-        },
-        {
-          "name": "booksummary",
-          "last_date": "2026-12-07",
-          "last_msg": "feat: 「바스커빌가의 개」(아서 코넌 도일) 제작·업로드",
-          "branch": "main",
-          "activity": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            2,
-            0
-          ],
-          "commits_7d": 8,
-          "commits_30d": 28
         },
         {
           "name": "metadium-attestator-zkp",
@@ -129,8 +129,8 @@
           "last_msg": "Read DB_SSL only for PostgreSQL; README TLS guidance; create schema in PG DDL",
           "branch": "migration/postgresql",
           "activity": [
-            3,
             1,
+            0,
             0,
             0,
             0,
@@ -146,7 +146,7 @@
           "last_msg": "Pin PostgreSQL JDBC driver to 42.2.29",
           "branch": "migration/postgresql",
           "activity": [
-            1,
+            0,
             0,
             0,
             0,
@@ -163,7 +163,7 @@
           "last_msg": "Pin PostgreSQL JDBC driver to 42.2.29",
           "branch": "migration/postgresql",
           "activity": [
-            1,
+            0,
             0,
             0,
             0,
@@ -180,7 +180,7 @@
           "last_msg": "Address PR #5 review: lock path, aa_json upsert on PG, bind LIKE params, NULLS L",
           "branch": "migration/postgresql",
           "activity": [
-            5,
+            0,
             0,
             0,
             0,
@@ -197,7 +197,7 @@
           "last_msg": "Pin PostgreSQL JDBC driver to 42.2.29",
           "branch": "migration/postgresql",
           "activity": [
-            1,
+            0,
             0,
             0,
             0,
@@ -214,7 +214,7 @@
           "last_msg": "Pin PostgreSQL JDBC driver to 42.2.29",
           "branch": "migration/postgresql",
           "activity": [
-            1,
+            0,
             0,
             0,
             0,
@@ -231,7 +231,7 @@
           "last_msg": "Update non-major",
           "branch": "master",
           "activity": [
-            1,
+            0,
             0,
             0,
             0,
@@ -827,20 +827,20 @@
       "repos": [
         {
           "name": "claude-agent",
-          "last_date": "2026-12-07",
-          "last_msg": "log 2026-12-07: commit/push and pending items",
+          "last_date": "2026-12-08",
+          "last_msg": "log 2026-12-09: mail check",
           "branch": "mini-jsong",
           "activity": [
-            2,
             5,
             0,
             0,
             0,
             0,
-            2
+            2,
+            27
           ],
-          "commits_7d": 9,
-          "commits_30d": 87
+          "commits_7d": 34,
+          "commits_30d": 113
         },
         {
           "name": "life",
@@ -852,8 +852,8 @@
             0,
             0,
             0,
-            0,
             1,
+            0,
             0
           ],
           "commits_7d": 1,
@@ -865,8 +865,8 @@
           "last_msg": "Remove CLAUDE.md (gstack skill routing only)",
           "branch": "master",
           "activity": [
-            0,
             1,
+            0,
             0,
             0,
             0,
@@ -882,8 +882,8 @@
           "last_msg": "Remove gstack skill routing from CLAUDE.md",
           "branch": "main",
           "activity": [
-            0,
             1,
+            0,
             0,
             0,
             0,
