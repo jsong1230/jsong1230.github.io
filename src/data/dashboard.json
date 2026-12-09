@@ -1,71 +1,71 @@
 {
-  "generated_at": "2026-12-08T23:00:01.112Z",
+  "generated_at": "2026-12-09T23:00:01.539Z",
   "machines": [
     {
       "name": "gram-jsong",
       "repos": [
         {
-          "name": "metadium-explorer-stack",
-          "last_date": "2026-12-09",
-          "last_msg": "fix(nginx): 토큰 정보 수정·EOA 이름표 임시 차단 해제 — backend",
-          "branch": "master",
-          "activity": [
-            0,
-            0,
-            0,
-            0,
-            1,
-            4,
-            2
-          ],
-          "commits_7d": 8,
-          "commits_30d": 33
-        },
-        {
           "name": "claude-agent",
-          "last_date": "2026-12-09",
-          "last_msg": "Temp/test SG rule sweep across 8 accounts; ask owner about overdue temp SSH",
+          "last_date": "2026-12-10",
+          "last_msg": "Bitbucket OIDC roles: backups and trust-lock approval request",
           "branch": "gram-jsong",
           "activity": [
-            15,
             7,
             2,
             6,
             27,
             28,
-            4
+            31,
+            3
           ],
-          "commits_7d": 126,
-          "commits_30d": 347
+          "commits_7d": 118,
+          "commits_30d": 371
         },
         {
-          "name": "booksummary",
+          "name": "heritageradio",
           "last_date": "2026-12-09",
-          "last_msg": "feat: 「52헤르츠 고래들」(마치다 소노코) 제작·업로드",
-          "branch": "main",
+          "last_msg": "[admin] chore(build): w33 주차 빌드 드라이버 (12/21~12/27)",
+          "branch": "dev",
           "activity": [
-            1,
-            1,
-            1,
-            1,
+            0,
+            0,
+            0,
             2,
             0,
-            1
+            1,
+            0
           ],
-          "commits_7d": 8,
-          "commits_30d": 28
+          "commits_7d": 3,
+          "commits_30d": 7
+        },
+        {
+          "name": "metadium-explorer-stack",
+          "last_date": "2026-12-09",
+          "last_msg": "chore: backend 서브모듈을 PR #68 머지본(6c1c8f84)으로 — 이메일 2�",
+          "branch": "master",
+          "activity": [
+            0,
+            0,
+            0,
+            1,
+            4,
+            6,
+            0
+          ],
+          "commits_7d": 11,
+          "commits_30d": 36
         },
         {
           "name": "jsong1230.github.io",
-          "last_date": "2026-12-08",
+          "last_date": "2026-12-09",
           "last_msg": "Auto-generate daily posts",
           "branch": "main",
           "activity": [
             2,
+            3,
+            3,
+            3,
             2,
-            3,
-            3,
-            3,
             2,
             0
           ],
@@ -73,21 +73,21 @@
           "commits_30d": 69
         },
         {
-          "name": "heritageradio",
-          "last_date": "2026-12-07",
-          "last_msg": "[admin] chore(build): w32 주차 빌드 드라이버 (12/14~12/20)",
-          "branch": "dev",
+          "name": "booksummary",
+          "last_date": "2026-12-09",
+          "last_msg": "feat: 「성공하는 사람들의 7가지 습관」(스티븐 코비) 제작·�",
+          "branch": "main",
           "activity": [
-            0,
-            0,
-            0,
-            0,
+            1,
+            1,
+            1,
             2,
             0,
+            2,
             0
           ],
-          "commits_7d": 2,
-          "commits_30d": 8
+          "commits_7d": 8,
+          "commits_30d": 28
         },
         {
           "name": "company-page",
@@ -98,8 +98,8 @@
             0,
             0,
             0,
-            0,
             1,
+            0,
             0,
             0
           ],
@@ -115,8 +115,8 @@
             0,
             0,
             0,
-            0,
             2,
+            0,
             0,
             0
           ],
@@ -129,7 +129,7 @@
           "last_msg": "Read DB_SSL only for PostgreSQL; README TLS guidance; create schema in PG DDL",
           "branch": "migration/postgresql",
           "activity": [
-            1,
+            0,
             0,
             0,
             0,
@@ -137,7 +137,7 @@
             0,
             0
           ],
-          "commits_7d": 4,
+          "commits_7d": 1,
           "commits_30d": 4
         },
         {
@@ -154,7 +154,7 @@
             0,
             0
           ],
-          "commits_7d": 1,
+          "commits_7d": 0,
           "commits_30d": 1
         },
         {
@@ -171,7 +171,7 @@
             0,
             0
           ],
-          "commits_7d": 1,
+          "commits_7d": 0,
           "commits_30d": 1
         },
         {
@@ -188,7 +188,7 @@
             0,
             0
           ],
-          "commits_7d": 5,
+          "commits_7d": 0,
           "commits_30d": 5
         },
         {
@@ -205,7 +205,7 @@
             0,
             0
           ],
-          "commits_7d": 1,
+          "commits_7d": 0,
           "commits_30d": 1
         },
         {
@@ -222,7 +222,7 @@
             0,
             0
           ],
-          "commits_7d": 1,
+          "commits_7d": 0,
           "commits_30d": 1
         },
         {
@@ -239,7 +239,7 @@
             0,
             0
           ],
-          "commits_7d": 1,
+          "commits_7d": 0,
           "commits_30d": 4
         },
         {
@@ -827,20 +827,20 @@
       "repos": [
         {
           "name": "claude-agent",
-          "last_date": "2026-12-08",
-          "last_msg": "log 2026-12-09: mail check",
+          "last_date": "2026-12-09",
+          "last_msg": "log 2026-12-09: mail check 9",
           "branch": "mini-jsong",
           "activity": [
-            5,
             0,
             0,
             0,
             0,
             2,
-            27
+            28,
+            17
           ],
-          "commits_7d": 34,
-          "commits_30d": 113
+          "commits_7d": 47,
+          "commits_30d": 124
         },
         {
           "name": "life",
@@ -851,8 +851,8 @@
             0,
             0,
             0,
-            0,
             1,
+            0,
             0,
             0
           ],
@@ -865,7 +865,7 @@
           "last_msg": "Remove CLAUDE.md (gstack skill routing only)",
           "branch": "master",
           "activity": [
-            1,
+            0,
             0,
             0,
             0,
@@ -873,7 +873,7 @@
             0,
             0
           ],
-          "commits_7d": 1,
+          "commits_7d": 0,
           "commits_30d": 1
         },
         {
@@ -882,7 +882,7 @@
           "last_msg": "Remove gstack skill routing from CLAUDE.md",
           "branch": "main",
           "activity": [
-            1,
+            0,
             0,
             0,
             0,
@@ -890,7 +890,7 @@
             0,
             0
           ],
-          "commits_7d": 1,
+          "commits_7d": 0,
           "commits_30d": 1
         },
         {
