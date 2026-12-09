@@ -1,0 +1,60 @@
+---
+title: "Securing the Gateway and Refining the Pipeline: A CTO's Dev Log"
+date: "2026-12-09"
+lang: en
+excerpt: "[Dev Log] Securing the Gateway and Refining the Pipeline: Today's Technical Summary  As a CTO, my day often oscillates between high-level architectura..."
+---
+
+# [Dev Log] Securing the Gateway and Refining the Pipeline: Today's Technical Summary
+
+As a CTO, my day often oscillates between high-level architectural decisions and the granular reality of security patches. Today was a prime example of this balance—transitioning from "emergency mitigation" to "permanent resolution" in our infrastructure, while continuing to refine my personal AI content pipeline.
+
+## 1. Metadium Explorer: Moving from Mitigation to Resolution
+
+The most critical task today was the restoration of certain API functionalities within the `metadium-explorer-stack`. 
+
+### The Problem: Logic Flaws in Token and EOA Management
+Previously, we identified two significant vulnerabilities in the backend:
+1. **Token Update Logic**: The `TokenService.updateToken` method failed to verify if the authentication code belonged to the specific contract being modified. This allowed a potential attacker to overwrite logos or links of tokens they didn't own.
+2. **EOA Name Tag Bypass**: A flaw in the `validSig` logic allowed users to bypass permission checks for EOA (Externally Owned Account) name tags, specifically when signature recovery failed and returned `null`, which was then incorrectly equated to a `null` contract creator.
+
+### The Technical Decision: Nginx as a Temporary Shield
+In the immediate aftermath of these discoveries, I implemented a "circuit breaker" at the Nginx level. Rather than risking a faulty backend deployment, I used Nginx to return `403 Forbidden` for specific `PUT` and `DELETE` requests.
+
+**The "Shield" Logic (now removed):**
+```nginx
+if ($uri ~ "^/api/int/v1/addresses/[^/]+/name/?$") {
+    return 403 '{"status":"403","message":"address name tag update is temporarily disabled"}';
+}
+if ($uri ~ "^/api/int/v1/tokens/[^/]+/(update|signature)/?$") {
+    return 403 '{"status":"403","message":"token information update is temporarily disabled"}';
+}
+```
+
+### The Resolution
+With the backend PR #63 successfully deployed across all environments (Mainnet and Testnet), the underlying logic flaws are now fixed. Today's work involved removing these Nginx blocks to restore full service. 
+
+**Insight:** While "fixing it in the code" is the goal, the ability to instantly kill a vulnerable endpoint at the API Gateway (Nginx) is an essential survival skill in Web3 infrastructure. It buys the engineering team the time needed to perform a proper root-cause analysis without leaving the door open to attackers.
+
+---
+
+## 2. Cloud Security: The "Temp Rule" Sweep
+
+Parallel to the explorer work, I conducted a comprehensive security audit across 8 AWS accounts using my `claude-agent`. 
+
+I performed a sweep of all inbound Security Group (SG) rules containing keywords like `temp`, `임시`, or `test`. Out of 141 identified rules, the vast majority were harmless (attached to stopped servers or internal IPs). However, I flagged one critical risk: a SSH (Port 22) rule open to an external IP that had been active for 7 weeks past its intended expiration.
+
+This reinforces a core principle of CPLABS's security posture: **Temporary access is a debt that must be paid.** I've integrated a "Security Dashboard" to track these directives and exposure points, ensuring that "temporary" doesn't become "permanent."
+
+---
+
+## 3. AI Pipeline: Data Integrity in Content Creation
+
+On a more personal note, I completed the production of a book summary for *52-Hertz Whales*. This project highlighted the importance of **source curation** when using LLMs like NotebookLM.
+
+The 2024 movie version of this story differs significantly from the original novel's ending. To avoid "AI hallucination" or "source contamination," I explicitly excluded movie-related reviews and focused on Japanese "netabare" (spoiler) blogs and official publisher data. 
+
+**Technical takeaway:** When building AI-driven pipelines, the quality of the output is strictly capped by the precision of the input filter. Garbage in, garbage out—regardless of how powerful the model is.
+
+## Final Thoughts
+Today was about **closing loops**. Whether it was removing temporary Nginx blocks, auditing stale security rules, or finalizing a content piece, the theme was the same: moving from a state of temporary mitigation to a state of stability and completion.
