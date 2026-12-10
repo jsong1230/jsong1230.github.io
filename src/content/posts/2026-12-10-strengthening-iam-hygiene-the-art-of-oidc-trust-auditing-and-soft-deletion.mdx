@@ -1,0 +1,53 @@
+---
+title: "Strengthening IAM Hygiene: The Art of OIDC Trust Auditing and Soft-Deletion"
+date: "2026-12-10"
+lang: en
+excerpt: "Engineering Log: Strengthening IAM Hygiene and the Art of \"Soft-Deletion\"  As a CTO and engineer, I’ve spent two decades learning that the most danger..."
+---
+
+# Engineering Log: Strengthening IAM Hygiene and the Art of "Soft-Deletion"
+
+As a CTO and engineer, I’ve spent two decades learning that the most dangerous part of any infrastructure isn't the code that fails—it's the permissions that are too broad. Over-privileged roles are essentially open doors waiting for a gust of wind (or a malicious actor) to push them open.
+
+Today's work focused on a critical area of cloud security: **IAM Role Trust Auditing**, specifically regarding OIDC (OpenID Connect) roles used by Bitbucket Pipelines.
+
+## The Problem: The "Missing Sub" Vulnerability
+
+While auditing our AWS environment at **CPLABS**, I identified a significant security gap in how some of our Bitbucket OIDC roles were configured. 
+
+In a secure OIDC trust relationship, you should verify both the `aud` (audience) and the `sub` (subject). The `aud` ensures the token came from the correct provider/workspace, but the `sub` ensures that *only a specific repository or pipeline* can assume that role. 
+
+I discovered two roles—`Bitbucket_ELB` and `THEPOL-BITBUCKET`—that had the `aud` condition but were missing the `sub` condition. 
+
+**The Risk:** If a role only checks the `aud`, *any* pipeline within that entire Bitbucket workspace could potentially assume that IAM role. In a large organization, this violates the Principle of Least Privilege (PoLP) and creates a massive internal blast radius.
+
+## Technical Decision: "Locking" instead of "Deleting"
+
+When I found these roles, the first instinct is often to delete them, especially since `Bitbucket_ELB` hadn't been used since July 2025. However, in a production environment, "hard-deleting" an IAM role can lead to "silent failures" in rare, legacy deployment pipelines that only run once a quarter.
+
+Instead, I implemented a **Trust-Lock** strategy. 
+
+Rather than deleting the role, I modified the Trust Policy to include a `sub` condition that is impossible to meet:
+
+```json
+"Condition": {
+    "StringEquals": {
+      "api.bitbucket.org/2.0/workspaces/coinplugin/pipelines-config/identity/oidc:aud": "ari:cloud:bitbucket::workspace/...",
+      "api.bitbucket.org/2.0/workspaces/coinplugin/pipelines-config/identity/oidc:sub": "LOCKED-20261210-no-pipeline-may-assume"
+    }
+}
+```
+
+By changing the `sub` to `LOCKED-20261210...`, I effectively neutralized the role. No existing pipeline can assume it, but the role's configuration and attached policies remain intact. If a critical system breaks tomorrow, restoring access is a 10-second JSON update rather than a 30-minute reconstruction of policies and permissions.
+
+## Insights from the Code
+
+Beyond the trust policies, I developed a few Python utilities (`audit_trust.py`, `audit_cm.py`) to automate this discovery. The goal was to move from "manual spotting" to "programmatic auditing." 
+
+One key insight from the `audit_cm.py` script was verifying that customer-managed policies didn't contain wildcard allows (`"Action": "*"`) on sensitive resources. Combining these scripts allows us to maintain a "Security Baseline" that we can run periodically.
+
+## Closing Thoughts
+
+Infrastructure as Code (IaC) is great for deployment, but "Infrastructure as Audit" is what keeps you sleeping at night. Today wasn't about adding new features; it was about reducing the attack surface. 
+
+At **CPLABS**, we strive for a culture where security isn't a checkbox at the end of a project, but a continuous process of refinement. Whether it's updating a dashboard or locking down an IAM role, the goal is the same: stability through precision.
