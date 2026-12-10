@@ -1,25 +1,76 @@
 {
-  "generated_at": "2026-12-09T23:00:01.539Z",
+  "generated_at": "2026-12-10T23:00:01.225Z",
   "machines": [
     {
       "name": "gram-jsong",
       "repos": [
         {
+          "name": "metadium-explorer-stack",
+          "last_date": "2026-12-10",
+          "last_msg": "chore: frontend 서브모듈을 PR #144 머지본(0b188609)으로 — 상태 변",
+          "branch": "master",
+          "activity": [
+            0,
+            0,
+            1,
+            4,
+            6,
+            3,
+            0
+          ],
+          "commits_7d": 14,
+          "commits_30d": 38
+        },
+        {
+          "name": "jsong1230.github.io",
+          "last_date": "2026-12-10",
+          "last_msg": "Auto-generate daily posts",
+          "branch": "main",
+          "activity": [
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            0
+          ],
+          "commits_7d": 17,
+          "commits_30d": 69
+        },
+        {
           "name": "claude-agent",
           "last_date": "2026-12-10",
-          "last_msg": "Bitbucket OIDC roles: backups and trust-lock approval request",
+          "last_msg": "SSO admin IP restriction applied after new VPN cutover; aa kernel 1021 reboots; ",
           "branch": "gram-jsong",
           "activity": [
-            7,
             2,
             6,
             27,
             28,
             31,
-            3
+            38,
+            0
           ],
-          "commits_7d": 118,
-          "commits_30d": 371
+          "commits_7d": 139,
+          "commits_30d": 394
+        },
+        {
+          "name": "booksummary",
+          "last_date": "2026-12-10",
+          "last_msg": "feat: 「완전한 행복」(정유정) 제작·업로드",
+          "branch": "main",
+          "activity": [
+            1,
+            1,
+            2,
+            0,
+            2,
+            2,
+            0
+          ],
+          "commits_7d": 9,
+          "commits_30d": 27
         },
         {
           "name": "heritageradio",
@@ -29,65 +80,14 @@
           "activity": [
             0,
             0,
-            0,
             2,
             0,
             1,
+            0,
             0
           ],
           "commits_7d": 3,
-          "commits_30d": 7
-        },
-        {
-          "name": "metadium-explorer-stack",
-          "last_date": "2026-12-09",
-          "last_msg": "chore: backend 서브모듈을 PR #68 머지본(6c1c8f84)으로 — 이메일 2�",
-          "branch": "master",
-          "activity": [
-            0,
-            0,
-            0,
-            1,
-            4,
-            6,
-            0
-          ],
-          "commits_7d": 11,
-          "commits_30d": 36
-        },
-        {
-          "name": "jsong1230.github.io",
-          "last_date": "2026-12-09",
-          "last_msg": "Auto-generate daily posts",
-          "branch": "main",
-          "activity": [
-            2,
-            3,
-            3,
-            3,
-            2,
-            2,
-            0
-          ],
-          "commits_7d": 17,
-          "commits_30d": 69
-        },
-        {
-          "name": "booksummary",
-          "last_date": "2026-12-09",
-          "last_msg": "feat: 「성공하는 사람들의 7가지 습관」(스티븐 코비) 제작·�",
-          "branch": "main",
-          "activity": [
-            1,
-            1,
-            1,
-            2,
-            0,
-            2,
-            0
-          ],
-          "commits_7d": 8,
-          "commits_30d": 28
+          "commits_30d": 6
         },
         {
           "name": "company-page",
@@ -97,8 +97,8 @@
           "activity": [
             0,
             0,
-            0,
             1,
+            0,
             0,
             0,
             0
@@ -114,8 +114,8 @@
           "activity": [
             0,
             0,
-            0,
             2,
+            0,
             0,
             0,
             0
@@ -137,7 +137,7 @@
             0,
             0
           ],
-          "commits_7d": 1,
+          "commits_7d": 0,
           "commits_30d": 4
         },
         {
@@ -719,6 +719,23 @@
           "commits_30d": 0
         },
         {
+          "name": "executive-dashboard",
+          "last_date": "2026-03-09",
+          "last_msg": "DASH-0: fix: 결재 대기 EXISTS 조건 재적용 — 결재완료 건 목록 �",
+          "branch": "main",
+          "activity": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "commits_7d": 0,
+          "commits_30d": 0
+        },
+        {
           "name": "mykeepin_mvvm",
           "last_date": "2025-12-30",
           "last_msg": "서비스 요청 미인증시 기본화면으로 이동",
@@ -827,20 +844,20 @@
       "repos": [
         {
           "name": "claude-agent",
-          "last_date": "2026-12-09",
-          "last_msg": "log 2026-12-09: mail check 9",
+          "last_date": "2026-12-10",
+          "last_msg": "log 2026-12-10: briefick",
           "branch": "mini-jsong",
           "activity": [
             0,
             0,
             0,
-            0,
             2,
             28,
-            17
+            17,
+            16
           ],
-          "commits_7d": 47,
-          "commits_30d": 124
+          "commits_7d": 63,
+          "commits_30d": 131
         },
         {
           "name": "life",
@@ -850,8 +867,8 @@
           "activity": [
             0,
             0,
-            0,
             1,
+            0,
             0,
             0,
             0
