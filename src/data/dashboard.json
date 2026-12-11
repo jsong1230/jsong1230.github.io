@@ -1,35 +1,52 @@
 {
-  "generated_at": "2026-12-10T23:00:01.225Z",
+  "generated_at": "2026-12-11T23:00:01.148Z",
   "machines": [
     {
       "name": "gram-jsong",
       "repos": [
         {
           "name": "metadium-explorer-stack",
-          "last_date": "2026-12-10",
-          "last_msg": "chore: frontend 서브모듈을 PR #144 머지본(0b188609)으로 — 상태 변",
+          "last_date": "2026-12-12",
+          "last_msg": "chore: frontend 서브모듈을 PR #151 머지본(4e2fa727)으로 — 저장 중",
           "branch": "master",
           "activity": [
-            0,
             0,
             1,
             4,
             6,
             3,
-            0
+            4,
+            1
           ],
-          "commits_7d": 14,
-          "commits_30d": 38
+          "commits_7d": 19,
+          "commits_30d": 36
+        },
+        {
+          "name": "claude-agent",
+          "last_date": "2026-12-12",
+          "last_msg": "12/11: james-uhr host audit (round 21); openclaw-trident docker 2375 owner notic",
+          "branch": "gram-jsong",
+          "activity": [
+            6,
+            27,
+            28,
+            31,
+            38,
+            26,
+            1
+          ],
+          "commits_7d": 158,
+          "commits_30d": 416
         },
         {
           "name": "jsong1230.github.io",
-          "last_date": "2026-12-10",
+          "last_date": "2026-12-11",
           "last_msg": "Auto-generate daily posts",
           "branch": "main",
           "activity": [
             3,
             3,
-            3,
+            2,
             2,
             2,
             2,
@@ -39,37 +56,20 @@
           "commits_30d": 69
         },
         {
-          "name": "claude-agent",
-          "last_date": "2026-12-10",
-          "last_msg": "SSO admin IP restriction applied after new VPN cutover; aa kernel 1021 reboots; ",
-          "branch": "gram-jsong",
-          "activity": [
-            2,
-            6,
-            27,
-            28,
-            31,
-            38,
-            0
-          ],
-          "commits_7d": 139,
-          "commits_30d": 394
-        },
-        {
           "name": "booksummary",
           "last_date": "2026-12-10",
           "last_msg": "feat: 「완전한 행복」(정유정) 제작·업로드",
           "branch": "main",
           "activity": [
             1,
-            1,
             2,
             0,
             2,
             2,
+            0,
             0
           ],
-          "commits_7d": 9,
+          "commits_7d": 8,
           "commits_30d": 27
         },
         {
@@ -79,10 +79,10 @@
           "branch": "dev",
           "activity": [
             0,
-            0,
             2,
             0,
             1,
+            0,
             0,
             0
           ],
@@ -96,8 +96,8 @@
           "branch": "dev",
           "activity": [
             0,
-            0,
             1,
+            0,
             0,
             0,
             0,
@@ -113,8 +113,8 @@
           "branch": "master",
           "activity": [
             0,
-            0,
             2,
+            0,
             0,
             0,
             0,
@@ -844,20 +844,20 @@
       "repos": [
         {
           "name": "claude-agent",
-          "last_date": "2026-12-10",
-          "last_msg": "log 2026-12-10: briefick",
+          "last_date": "2026-12-11",
+          "last_msg": "log 2026-12-11: mail check 5",
           "branch": "mini-jsong",
           "activity": [
-            0,
             0,
             0,
             2,
             28,
             17,
-            16
+            16,
+            10
           ],
-          "commits_7d": 63,
-          "commits_30d": 131
+          "commits_7d": 73,
+          "commits_30d": 135
         },
         {
           "name": "life",
@@ -866,15 +866,15 @@
           "branch": "main",
           "activity": [
             0,
-            0,
             1,
+            0,
             0,
             0,
             0,
             0
           ],
           "commits_7d": 1,
-          "commits_30d": 12
+          "commits_30d": 11
         },
         {
           "name": "Carebit",
