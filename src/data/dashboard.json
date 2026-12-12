@@ -1,72 +1,72 @@
 {
-  "generated_at": "2026-12-11T23:00:01.148Z",
+  "generated_at": "2026-12-12T23:00:02.050Z",
   "machines": [
     {
       "name": "gram-jsong",
       "repos": [
         {
           "name": "metadium-explorer-stack",
-          "last_date": "2026-12-12",
-          "last_msg": "chore: frontend 서브모듈을 PR #151 머지본(4e2fa727)으로 — 저장 중",
+          "last_date": "2026-12-13",
+          "last_msg": "chore: backend 서브모듈을 PR #75 머지본(1a20b084)으로 — 비밀값 �",
           "branch": "master",
           "activity": [
-            0,
             1,
             4,
             6,
             3,
             4,
-            1
+            5,
+            2
           ],
-          "commits_7d": 19,
-          "commits_30d": 36
+          "commits_7d": 25,
+          "commits_30d": 41
         },
         {
           "name": "claude-agent",
-          "last_date": "2026-12-12",
-          "last_msg": "12/11: james-uhr host audit (round 21); openclaw-trident docker 2375 owner notic",
+          "last_date": "2026-12-13",
+          "last_msg": "12/12: public web exposure probe of 173 company hosts (round 30), no action need",
           "branch": "gram-jsong",
           "activity": [
-            6,
             27,
             28,
             31,
             38,
             26,
+            8,
             1
           ],
-          "commits_7d": 158,
-          "commits_30d": 416
+          "commits_7d": 165,
+          "commits_30d": 420
         },
         {
           "name": "jsong1230.github.io",
-          "last_date": "2026-12-11",
-          "last_msg": "Auto-generate daily posts",
+          "last_date": "2026-12-12",
+          "last_msg": "Auto-generate weekly book post",
           "branch": "main",
           "activity": [
             3,
+            2,
+            2,
+            2,
+            2,
             3,
-            2,
-            2,
-            2,
-            2,
             0
           ],
           "commits_7d": 17,
-          "commits_30d": 69
+          "commits_30d": 70
         },
         {
           "name": "booksummary",
-          "last_date": "2026-12-10",
-          "last_msg": "feat: 「완전한 행복」(정유정) 제작·업로드",
+          "last_date": "2026-12-12",
+          "last_msg": "feat: 「해가 지는 곳으로」(최진영) 제작·업로드",
           "branch": "main",
           "activity": [
+            2,
+            0,
+            2,
+            2,
+            0,
             1,
-            2,
-            0,
-            2,
-            2,
-            0,
             0
           ],
           "commits_7d": 8,
@@ -78,10 +78,10 @@
           "last_msg": "[admin] chore(build): w33 주차 빌드 드라이버 (12/21~12/27)",
           "branch": "dev",
           "activity": [
-            0,
             2,
             0,
             1,
+            0,
             0,
             0,
             0
@@ -95,8 +95,8 @@
           "last_msg": "docs: mark web2x.io redirect check obsolete (domain re-registered by third party",
           "branch": "dev",
           "activity": [
-            0,
             1,
+            0,
             0,
             0,
             0,
@@ -112,8 +112,8 @@
           "last_msg": "런북: relayer v3.1.0 적용(12/7) — 스펙·권장 config·롤백 자원",
           "branch": "master",
           "activity": [
-            0,
             2,
+            0,
             0,
             0,
             0,
@@ -844,20 +844,20 @@
       "repos": [
         {
           "name": "claude-agent",
-          "last_date": "2026-12-11",
-          "last_msg": "log 2026-12-11: mail check 5",
+          "last_date": "2026-12-12",
+          "last_msg": "log 2026-12-12: telegram phishing advisory analysis",
           "branch": "mini-jsong",
           "activity": [
-            0,
             0,
             2,
             28,
             17,
             16,
-            10
+            10,
+            3
           ],
-          "commits_7d": 73,
-          "commits_30d": 135
+          "commits_7d": 76,
+          "commits_30d": 133
         },
         {
           "name": "life",
@@ -865,8 +865,8 @@
           "last_msg": "README: 12/26 송민규 조카 결혼식 추가",
           "branch": "main",
           "activity": [
-            0,
             1,
+            0,
             0,
             0,
             0,
