@@ -1,0 +1,59 @@
+---
+title: "Week of 2026-12-06: Visibility and Security"
+date: "2026-12-13"
+lang: en
+excerpt: "Weekly Retrospective: The Architecture of Visibility and the Discipline of Security **Date Range:** 2026-12-06 to 2026-12-13 **Author:** Jeffrey Joo-H..."
+tags: ["weekly-recap"]
+---
+
+# Weekly Retrospective: The Architecture of Visibility and the Discipline of Security
+**Date Range:** 2026-12-06 to 2026-12-13
+**Author:** Jeffrey Joo-Han Song
+
+As I reflect on the past week, the overarching theme of my work has been the tension and synergy between **visibility** and **security**. In the complex intersection of Web3, Decentralized Identity (DID), and AI, it is easy to succumb to "blindness"—where technical debt accumulates in the shadows and security gaps linger in over-privileged roles. 
+
+This week was dedicated to illuminating those shadows, both in my personal engineering workflows and across the critical infrastructure at CPLABS.
+
+### The Work: From Telemetry to Hardening
+
+My activities this week can be categorized into three primary workstreams:
+
+**1. Operational Transparency and the "Engineering Pulse"**
+A significant portion of my "meta-work" involved the rigorous maintenance of my personal engineering dashboard (`dashboard.json`). While updating a JSON file may appear to be a trivial chore, I view it as a telemetry system for my own productivity. By quantifying output and tracking velocity across polyglot repositories—from ZKP attestators to AI agents—I am implementing a feedback loop that prevents "invisible progress." This discipline ensures that high-level architectural goals are backed by granular, data-driven reality.
+
+**2. Infrastructure Hardening: Metadium Explorer**
+I spent considerable effort transitioning the `metadium-explorer-stack` from temporary mitigation to permanent resolution. This involved:
+*   **Backend Logic Correction:** Fixing critical vulnerabilities in `TokenService.updateToken` and EOA management to ensure strict verification of ownership and state.
+*   **Frontend Stability:** Resolving `TypeError` regressions caused by asynchronous race conditions (specifically during page navigation during "save" operations).
+*   **Stack Synchronization:** Managing complex submodule updates to ensure that frontend session management and backend security patches were synchronized across the environment.
+
+**3. Cloud Security and IAM Hygiene**
+Security is not a destination but a state of constant auditing. This week, I focused on **IAM Role Trust Auditing** within our AWS environment. I identified and remediated a "Missing Sub" vulnerability in our Bitbucket OIDC roles. By enforcing strict `sub` (subject) claims in the trust relationship, I closed a potential gap where overly broad permissions could have been exploited.
+
+### Key Technical Insights
+
+*   **The Danger of Over-Privilege:** The most critical failures often stem not from code bugs, but from permissions that are too broad. Tightening OIDC trust relationships is a high-leverage activity that significantly reduces the blast radius of a potential credential leak.
+*   **Asynchronous State Management:** The frontend regressions in the Explorer reminded me that in high-stakes Web3 tools, "optimistic UI" must be balanced with rigorous state cleanup. Handling the lifecycle of a request during component unmounting is essential to prevent memory leaks and crashes.
+*   **The Value of "Quiet Work":** Maintenance, documentation, and dashboarding are often undervalued. However, these are the foundations of scalability. Without visibility, you aren't managing a system; you are guessing.
+
+### Looking Ahead
+
+As we move into the next sprint, my focus will shift toward further automating the visibility pipeline. I want to move away from manual dashboard updates toward a more automated telemetry system that pulls directly from my git activity and CI/CD pipelines. 
+
+Additionally, with the Metadium Explorer now stabilizing, I plan to perform a deeper dive into the AI content pipeline, ensuring that the integration between my LLM agents and the deployment infrastructure is as secure and transparent as the cloud IAM roles I refined this week.
+
+**Stability is earned through the discipline of visibility.**
+
+---
+
+### This week's posts
+
+- [The Art of Continuous Visibility: Maintaining the Engineering Dashboard](/writing/2026-12-06-the-art-of-continuous-visibility-maintaining-the-engineering-dashboard)
+- [Week of 2026-11-29: Visibility and Infrastructure Resilience](/writing/2026-12-06-weekly-recap-week-of-2026-11-29-visibility-and-infrastructure-resilience)
+- [The Art of the Feedback Loop: Automating Visibility and the Value of Data Drift](/writing/2026-12-07-the-art-of-the-feedback-loop-automating-visibility-and-the-value-of-data-drift)
+- [The Quiet Work: The Importance of Maintenance and Visibility for the CTO](/writing/2026-12-08-the-quiet-work-the-importance-of-maintenance-and-visibility-for-the-cto)
+- [Securing the Gateway and Refining the Pipeline: A CTO's Dev Log](/writing/2026-12-09-securing-the-gateway-and-refining-the-pipeline-a-ctos-dev-log)
+- [Strengthening IAM Hygiene: The Art of OIDC Trust Auditing and Soft-Deletion](/writing/2026-12-10-strengthening-iam-hygiene-the-art-of-oidc-trust-auditing-and-soft-deletion)
+- [The Discipline of Visibility and Data-Driven Development](/writing/2026-12-11-the-discipline-of-visibility-and-data-driven-development)
+- [A CTO's Day: Balancing Stability, Security, and Technical Oversight](/writing/2026-12-12-a-ctos-day-balancing-stability-security-and-technical-oversight)
+- [Engineering Log: Precision in Security Filtering and Stack Synchronization](/writing/2026-12-13-engineering-log-precision-in-security-filtering-and-stack-synchronization)
