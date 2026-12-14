@@ -1,0 +1,42 @@
+---
+title: "From Assumption to Verification: Hardening Infrastructure Through Security Audits"
+date: "2026-12-14"
+lang: en
+excerpt: "Hardening the Perimeter: Infrastructure Audit and the Art of Verification  As a CTO, one of the most challenging aspects of maintaining a growing infr..."
+---
+
+# Hardening the Perimeter: Infrastructure Audit and the Art of Verification
+
+As a CTO, one of the most challenging aspects of maintaining a growing infrastructure is not the initial setup, but the continuous verification of security postures. It is easy to *assume* a setting is applied; it is entirely different to *prove* it across dozens of hosts.
+
+Today’s work focused heavily on this distinction—moving from "assumption" to "verification" through a comprehensive security audit of our AWS accounts and server configurations.
+
+## The Problem: The "Assumption Gap" in Security
+In a complex environment, we often rely on automation or historical knowledge to believe that certain security baselines are met (e.g., "Password authentication is disabled on all servers"). However, configuration drift is inevitable. Whether it's a legacy instance created years ago or a manual change made during a midnight troubleshooting session, "ghost" configurations can leave doors open.
+
+## Technical Execution: Round 32 Security Review
+I conducted the 32nd round of security improvements, focusing on account settings and SSH configurations. Instead of relying on manual checks, I utilized a suite of Python scripts (`scan_acct.py`, `scan_sshd.py`) to programmatically audit 49 hosts and our AWS account settings.
+
+### 1. Solving the "False Negative" in SSH Audits
+One interesting technical hurdle appeared during the SSH audit. When running `sshd -T` to dump the effective configuration, 18 hosts returned empty values. Initially, this could be misinterpreted as "no configuration found." 
+
+However, deeper investigation revealed that this wasn't a missing config, but a runtime error caused by the absence of `/run/sshd`. To avoid a "false zero" (incorrectly assuming the setting was missing or default), I pivoted the logic to read the configuration files directly to verify that `PasswordAuthentication no` was explicitly set.
+
+**Insight:** In security auditing, a failure to retrieve a value is not the same as a value being absent. Always verify the *reason* for the failure before concluding the state of the system.
+
+### 2. AWS Account Hardening
+Beyond the servers, I audited the root account settings. Key wins included:
+*   **Contact Redundancy:** I discovered that critical security and operations notifications for the `james-uhr` account were going solely to the root email. I updated these to `asset@cplabs.io` to ensure the CPLABS team has visibility into key leak notifications and abuse reports.
+*   **Baseline Verification:** Confirmed 0 root keys, MFA enabled, and EBS default encryption active across all used regions.
+
+## Reflections on Infrastructure Lifecycle
+During the audit, I identified a legacy instance (`closing-service-static-web`) running Amazon Linux 2, which is approaching its end-of-life (estimated June 2026). While the risk is currently managed (restricted root login via VPN/Office), it serves as a reminder that **technical debt is a security risk.**
+
+The decision was made to keep it as-is for now but to slate it for migration to S3 static hosting. This is a classic architectural trade-off: minimizing the attack surface by moving from a managed server (EC2) to a serverless storage service (S3).
+
+## Summary of Changes
+*   **Infrastructure:** Verified `PasswordAuthentication no` across 49 hosts; updated AWS security/ops contacts for CPLABS.
+*   **Automation:** Updated the personal dashboard data to reflect current repository activity and commit trends.
+*   **Security:** Resolved a pending issue regarding PN1/PN2 archive filters, confirming that new findings are now being archived correctly.
+
+Maintaining a secure environment isn't about a single "perfect" configuration; it's about the discipline of constant, programmatic re-verification. Stay paranoid, stay verified.
