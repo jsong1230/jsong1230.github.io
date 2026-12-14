@@ -1,76 +1,76 @@
 {
-  "generated_at": "2026-12-13T23:00:01.375Z",
+  "generated_at": "2026-12-14T23:00:01.277Z",
   "machines": [
     {
       "name": "gram-jsong",
       "repos": [
         {
           "name": "claude-agent",
-          "last_date": "2026-12-14",
-          "last_msg": "12/13: account settings and host SSH config review (round 32); james-uhr securit",
+          "last_date": "2026-12-15",
+          "last_msg": "12/15: briefick backfill for 12/14 (6 entries, 10.0h)",
           "branch": "gram-jsong",
           "activity": [
-            28,
             31,
             38,
             26,
             8,
             2,
-            1
+            14,
+            4
           ],
-          "commits_7d": 161,
-          "commits_30d": 416
+          "commits_7d": 151,
+          "commits_30d": 425
         },
         {
           "name": "metadium-explorer-stack",
-          "last_date": "2026-12-13",
-          "last_msg": "chore: backend 서브모듈을 PR #76 머지본(39b5774f)으로 — 비밀값 �",
+          "last_date": "2026-12-14",
+          "last_msg": "chore: frontend 서브모듈을 PR #155 머지본(da09d5b5)으로 — 다른 탭",
           "branch": "master",
           "activity": [
-            4,
             6,
             3,
             4,
             5,
             3,
+            3,
             0
           ],
-          "commits_7d": 26,
-          "commits_30d": 40
+          "commits_7d": 28,
+          "commits_30d": 43
         },
         {
           "name": "jsong1230.github.io",
-          "last_date": "2026-12-13",
-          "last_msg": "Auto-generate weekly recap",
+          "last_date": "2026-12-14",
+          "last_msg": "Auto-generate daily posts",
           "branch": "main",
           "activity": [
             2,
             2,
             2,
+            3,
+            3,
             2,
-            3,
-            3,
             0
           ],
-          "commits_7d": 17,
-          "commits_30d": 71
+          "commits_7d": 16,
+          "commits_30d": 70
         },
         {
           "name": "booksummary",
-          "last_date": "2026-12-12",
-          "last_msg": "feat: 「해가 지는 곳으로」(최진영) 제작·업로드",
+          "last_date": "2026-12-14",
+          "last_msg": "feat: 「홍루몽」(조설근) 제작·업로드",
           "branch": "main",
           "activity": [
-            0,
             2,
             2,
             0,
             1,
             0,
+            1,
             0
           ],
-          "commits_7d": 7,
-          "commits_30d": 26
+          "commits_7d": 6,
+          "commits_30d": 24
         },
         {
           "name": "heritageradio",
@@ -78,15 +78,15 @@
           "last_msg": "[admin] chore(build): w33 주차 빌드 드라이버 (12/21~12/27)",
           "branch": "dev",
           "activity": [
-            0,
             1,
+            0,
             0,
             0,
             0,
             0,
             0
           ],
-          "commits_7d": 3,
+          "commits_7d": 1,
           "commits_30d": 5
         },
         {
@@ -103,7 +103,7 @@
             0,
             0
           ],
-          "commits_7d": 1,
+          "commits_7d": 0,
           "commits_30d": 1
         },
         {
@@ -120,7 +120,7 @@
             0,
             0
           ],
-          "commits_7d": 2,
+          "commits_7d": 0,
           "commits_30d": 5
         },
         {
@@ -843,26 +843,9 @@
       "name": "mini-jsong",
       "repos": [
         {
-          "name": "claude-agent",
-          "last_date": "2026-12-12",
-          "last_msg": "log 2026-12-12: telegram phishing advisory analysis",
-          "branch": "mini-jsong",
-          "activity": [
-            2,
-            28,
-            17,
-            16,
-            10,
-            3,
-            0
-          ],
-          "commits_7d": 76,
-          "commits_30d": 128
-        },
-        {
           "name": "life",
-          "last_date": "2026-12-06",
-          "last_msg": "README: 12/26 송민규 조카 결혼식 추가",
+          "last_date": "2026-12-14",
+          "last_msg": "README: 지난 12/6 스크린골프 진행 중에서 제거",
           "branch": "main",
           "activity": [
             0,
@@ -871,10 +854,27 @@
             0,
             0,
             0,
-            0
+            1
           ],
-          "commits_7d": 0,
-          "commits_30d": 11
+          "commits_7d": 1,
+          "commits_30d": 12
+        },
+        {
+          "name": "claude-agent",
+          "last_date": "2026-12-14",
+          "last_msg": "log 2026-12-15: fix entry times",
+          "branch": "mini-jsong",
+          "activity": [
+            28,
+            17,
+            16,
+            10,
+            3,
+            0,
+            29
+          ],
+          "commits_7d": 103,
+          "commits_30d": 157
         },
         {
           "name": "Carebit",
