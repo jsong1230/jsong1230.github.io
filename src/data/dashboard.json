@@ -1,59 +1,59 @@
 {
-  "generated_at": "2026-12-14T23:00:01.277Z",
+  "generated_at": "2026-12-15T23:00:01.664Z",
   "machines": [
     {
       "name": "gram-jsong",
       "repos": [
         {
-          "name": "claude-agent",
-          "last_date": "2026-12-15",
-          "last_msg": "12/15: briefick backfill for 12/14 (6 entries, 10.0h)",
-          "branch": "gram-jsong",
-          "activity": [
-            31,
-            38,
-            26,
-            8,
-            2,
-            14,
-            4
-          ],
-          "commits_7d": 151,
-          "commits_30d": 425
-        },
-        {
           "name": "metadium-explorer-stack",
-          "last_date": "2026-12-14",
-          "last_msg": "chore: frontend 서브모듈을 PR #155 머지본(da09d5b5)으로 — 다른 탭",
+          "last_date": "2026-12-15",
+          "last_msg": "chore: frontend 서브모듈을 PR #157 머지본(58cf00c4)으로 — 갱신 전",
           "branch": "master",
           "activity": [
-            6,
             3,
             4,
             5,
             3,
             3,
+            2,
             0
           ],
-          "commits_7d": 28,
-          "commits_30d": 43
+          "commits_7d": 24,
+          "commits_30d": 45
         },
         {
           "name": "jsong1230.github.io",
-          "last_date": "2026-12-14",
+          "last_date": "2026-12-15",
           "last_msg": "Auto-generate daily posts",
           "branch": "main",
           "activity": [
             2,
             2,
+            3,
+            3,
             2,
-            3,
-            3,
             2,
             0
           ],
           "commits_7d": 16,
-          "commits_30d": 70
+          "commits_30d": 69
+        },
+        {
+          "name": "claude-agent",
+          "last_date": "2026-12-15",
+          "last_msg": "12/15: briefick daytime entries registered (4 entries, 7.5h, 109724-109727); cut",
+          "branch": "gram-jsong",
+          "activity": [
+            38,
+            26,
+            8,
+            2,
+            14,
+            26,
+            0
+          ],
+          "commits_7d": 141,
+          "commits_30d": 447
         },
         {
           "name": "booksummary",
@@ -62,14 +62,14 @@
           "branch": "main",
           "activity": [
             2,
-            2,
             0,
             1,
             0,
             1,
+            0,
             0
           ],
-          "commits_7d": 6,
+          "commits_7d": 5,
           "commits_30d": 24
         },
         {
@@ -78,7 +78,7 @@
           "last_msg": "[admin] chore(build): w33 주차 빌드 드라이버 (12/21~12/27)",
           "branch": "dev",
           "activity": [
-            1,
+            0,
             0,
             0,
             0,
@@ -843,6 +843,40 @@
       "name": "mini-jsong",
       "repos": [
         {
+          "name": "claude-agent",
+          "last_date": "2026-12-15",
+          "last_msg": "log 2026-12-15: session secrets masked",
+          "branch": "mini-jsong",
+          "activity": [
+            17,
+            16,
+            10,
+            3,
+            0,
+            33,
+            46
+          ],
+          "commits_7d": 126,
+          "commits_30d": 207
+        },
+        {
+          "name": "etri-dataspace-2.1",
+          "last_date": "2026-12-15",
+          "last_msg": "docs: slide 15 label IETF Token Status List (CEO review)",
+          "branch": "main",
+          "activity": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            20
+          ],
+          "commits_7d": 20,
+          "commits_30d": 20
+        },
+        {
           "name": "life",
           "last_date": "2026-12-14",
           "last_msg": "README: 지난 12/6 스크린골프 진행 중에서 제거",
@@ -853,28 +887,11 @@
             0,
             0,
             0,
-            0,
-            1
+            1,
+            0
           ],
           "commits_7d": 1,
           "commits_30d": 12
-        },
-        {
-          "name": "claude-agent",
-          "last_date": "2026-12-14",
-          "last_msg": "log 2026-12-15: fix entry times",
-          "branch": "mini-jsong",
-          "activity": [
-            28,
-            17,
-            16,
-            10,
-            3,
-            0,
-            29
-          ],
-          "commits_7d": 103,
-          "commits_30d": 157
         },
         {
           "name": "Carebit",
