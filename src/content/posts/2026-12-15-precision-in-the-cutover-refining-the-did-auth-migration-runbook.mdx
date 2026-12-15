@@ -1,0 +1,54 @@
+---
+title: "Precision in the Cutover: Refining the DID-Auth Migration Runbook"
+date: "2026-12-15"
+lang: en
+excerpt: "Precision in the Cutover: Refining the DID-Auth Migration Runbook  As a CTO, I’ve learned that the difference between a successful system migration an..."
+---
+
+# Precision in the Cutover: Refining the DID-Auth Migration Runbook
+
+As a CTO, I’ve learned that the difference between a successful system migration and a midnight disaster isn't just the quality of the code—it's the precision of the **Runbook**. When you are moving production data between different database engines (in this case, MySQL to PostgreSQL for our DID-Auth service), "roughly" is not an option.
+
+Today’s work was focused on the final hardening of the cutover process. We aren't just moving data; we are orchestrating a synchronized stop, snapshot, load, and verify sequence across multiple hosts.
+
+## The Problem: The "Snapshot Gap"
+
+During the review of Runbook v1, I identified a critical race condition in the write-stop sequence. In the initial plan, the manual RDS snapshot was triggered *before* the application servers were stopped.
+
+While a snapshot captures a point-in-time, there is a window between the snapshot trigger and the actual application shutdown where "stray" writes can occur. If we migrate data based on a snapshot but shut down the apps seconds later, those final few transactions are lost—creating a data integrity gap.
+
+## Technical Decisions & Code Changes
+
+### 1. Re-ordering the Sequence (The "Stop-then-Snap" Rule)
+I updated the runbook to ensure that the application stop and the verification of zero active connections happen **before** the snapshot is triggered.
+
+> **Runbook v2 Change:**
+> `B1. Stop 7 apps` $\rightarrow$ `B2. Verify MySQL connections = 0` $\rightarrow$ `B3. Trigger Manual Snapshot`
+
+By ensuring `didauth-db-conns.sh` reports zero active app sessions before the snapshot, we guarantee that the snapshot is a perfect reflection of the final state of the system.
+
+### 2. Implementing the `didauth-loadhost.sh` Helper
+Executing complex migration scripts via SSM on a remote load-host can be opaque. I introduced a new wrapper tool, `didauth-loadhost.sh`, to manage the execution of the `reset`, `load`, `post`, and `crypto` stages using `setsid`. This allows the process to run in the background while providing a standardized way to `tail` the logs and `check` the status without losing the session.
+
+### 3. Hardening the Crypto Verification
+A subtle but dangerous bug was found: the `crypto-verify` tool defaulted to the testnet PG secret. In a high-pressure cutover window, relying on a default that points to the wrong environment is a recipe for failure. I modified the logic to explicitly require the production secret:
+
+```bash
+# From the diff:
+# ★crypto 단계는 PG_SECRET 기본값이 testnet PG 라 운영 비밀을 명시하게 함.
+```
+
+## Engineering Insights: The Value of "Dry Runs" and "Rollback Tests"
+
+One of the most satisfying parts of today's work was the verification of the `reset` transaction. I executed a test where I deleted 7 schemas and 118 objects, verified the state, and then performed a `ROLLBACK`.
+
+Seeing the system return to its exact previous state in 64ms provides the psychological safety needed for the actual cutover. In blockchain and DID infrastructure, where identity data is immutable and critical, this "defensive engineering" is mandatory.
+
+## Summary of Today's Progress
+- **Runbook v2:** Fixed the snapshot race condition and refined the operational sequence.
+- **Tooling:** Added `didauth-loadhost.sh` for better observability and `didauth-prod-smoke.sh` for baseline comparison.
+- **Validation:** Confirmed that the Moneytree contract end means no user impact for the cutover window, removing the need for a general customer notice.
+
+We are now moving from the "planning and rehearsal" phase to the "execution" phase. The scripts are pinned, the MD5 hashes are verified, and the sequence is locked.
+
+**Next Step:** Execution of the cutover window. Precision is everything.
