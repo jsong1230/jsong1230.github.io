@@ -1,36 +1,53 @@
 {
-  "generated_at": "2026-12-15T23:00:01.664Z",
+  "generated_at": "2026-12-16T23:00:01.811Z",
   "machines": [
     {
       "name": "gram-jsong",
       "repos": [
         {
           "name": "metadium-explorer-stack",
-          "last_date": "2026-12-15",
-          "last_msg": "chore: frontend 서브모듈을 PR #157 머지본(58cf00c4)으로 — 갱신 전",
+          "last_date": "2026-12-17",
+          "last_msg": "chore: frontend 서브모듈을 PR #162·#163 머지본(a2d6b276)으로 — 로�",
           "branch": "master",
           "activity": [
-            3,
             4,
             5,
             3,
             3,
             2,
+            6,
+            1
+          ],
+          "commits_7d": 27,
+          "commits_30d": 51
+        },
+        {
+          "name": "heritageradio",
+          "last_date": "2026-12-16",
+          "last_msg": "[admin] chore(build): w34 주차 빌드 드라이버 (12/28~2027-01-03)",
+          "branch": "dev",
+          "activity": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
             0
           ],
-          "commits_7d": 24,
-          "commits_30d": 45
+          "commits_7d": 2,
+          "commits_30d": 7
         },
         {
           "name": "jsong1230.github.io",
-          "last_date": "2026-12-15",
+          "last_date": "2026-12-16",
           "last_msg": "Auto-generate daily posts",
           "branch": "main",
           "activity": [
             2,
+            3,
+            3,
             2,
-            3,
-            3,
             2,
             2,
             0
@@ -40,54 +57,37 @@
         },
         {
           "name": "claude-agent",
-          "last_date": "2026-12-15",
-          "last_msg": "12/15: briefick daytime entries registered (4 entries, 7.5h, 109724-109727); cut",
+          "last_date": "2026-12-16",
+          "last_msg": "12/16: end-of-day inbox/handover check (2 files, both handled)",
           "branch": "gram-jsong",
           "activity": [
-            38,
             26,
             8,
             2,
             14,
             26,
+            20,
             0
           ],
-          "commits_7d": 141,
-          "commits_30d": 447
+          "commits_7d": 131,
+          "commits_30d": 464
         },
         {
           "name": "booksummary",
-          "last_date": "2026-12-14",
-          "last_msg": "feat: 「홍루몽」(조설근) 제작·업로드",
+          "last_date": "2026-12-16",
+          "last_msg": "feat: 「자기 앞의 생」(에밀 아자르) 제작·업로드 · 인체 검�",
           "branch": "main",
           "activity": [
+            0,
+            1,
+            0,
+            1,
+            0,
             2,
-            0,
-            1,
-            0,
-            1,
-            0,
             0
           ],
-          "commits_7d": 5,
-          "commits_30d": 24
-        },
-        {
-          "name": "heritageradio",
-          "last_date": "2026-12-09",
-          "last_msg": "[admin] chore(build): w33 주차 빌드 드라이버 (12/21~12/27)",
-          "branch": "dev",
-          "activity": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "commits_7d": 1,
-          "commits_30d": 5
+          "commits_7d": 6,
+          "commits_30d": 26
         },
         {
           "name": "company-page",
@@ -844,20 +844,20 @@
       "repos": [
         {
           "name": "claude-agent",
-          "last_date": "2026-12-15",
-          "last_msg": "log 2026-12-15: session secrets masked",
+          "last_date": "2026-12-16",
+          "last_msg": "log 2026-12-17: mail check (moved from 12-16)",
           "branch": "mini-jsong",
           "activity": [
-            17,
             16,
             10,
             3,
             0,
             33,
-            46
+            46,
+            20
           ],
-          "commits_7d": 126,
-          "commits_30d": 207
+          "commits_7d": 128,
+          "commits_30d": 224
         },
         {
           "name": "etri-dataspace-2.1",
@@ -870,8 +870,8 @@
             0,
             0,
             0,
-            0,
-            20
+            20,
+            0
           ],
           "commits_7d": 20,
           "commits_30d": 20
@@ -886,8 +886,8 @@
             0,
             0,
             0,
-            0,
             1,
+            0,
             0
           ],
           "commits_7d": 1,
