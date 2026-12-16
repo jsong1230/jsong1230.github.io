@@ -1,0 +1,51 @@
+---
+title: "The Art of Visibility: Maintaining the Engineering Dashboard"
+date: "2026-12-16"
+lang: en
+excerpt: "The Art of Visibility: Maintaining the Engineering Dashboard  As a CTO and engineer with over two decades in the trenches—from the early days of monol..."
+---
+
+# The Art of Visibility: Maintaining the Engineering Dashboard
+
+As a CTO and engineer with over two decades in the trenches—from the early days of monolithic architectures to the current frontier of Web3, DID, and AI—I’ve learned that **visibility is the cornerstone of velocity**. 
+
+In a fast-paced environment, especially when juggling multiple high-stakes projects at **CPLABS**, it is incredibly easy for technical debt to accumulate in the shadows or for a developer's focus to drift. That is why I maintain a personal engineering dashboard. Today's work was a routine but essential update to this system, reflecting the current state of my active repositories.
+
+### The Technical Core: Data-Driven Self-Management
+
+Today’s commit was a `chore: Update dashboard data` in my personal site repository. While a JSON update might seem trivial to an outside observer, it represents a deliberate technical decision to treat my professional output as a data stream.
+
+The diff shows a significant update to `src/data/dashboard.json`. Specifically, I’ve been tracking activity across several key projects:
+
+```json
+{
+  "name": "claude-agent",
+  "last_date": "2026-12-15",
+  "last_msg": "12/15: briefick daytime entries registered...",
+  "commits_7d": 141,
+  "commits_30d": 447
+}
+```
+
+Looking at the `claude-agent` metrics, the volume of commits (141 in 7 days) highlights a period of intense iteration. When I see numbers like this, it tells me two things: first, that the project is in a "hyper-growth" phase of development, and second, that I need to be cautious about the granularity of my commits to ensure the history remains readable for future audits.
+
+### Solving the "Context Switch" Problem
+
+One of the biggest challenges for any lead engineer or CTO is the cognitive load of context switching. Today, my work spanned from the `metadium-explorer-stack` (handling submodule updates for the frontend) to AI-driven agents and personal knowledge management (`booksummary`).
+
+By updating the `activity` arrays in the JSON—which track daily commit counts—I am essentially creating a "heat map" of my cognitive energy. For instance, the shift in `metadium-explorer-stack` from PR #155 to PR #157 indicates a pivot in the frontend integration strategy. Tracking this in a dashboard prevents the "What was I doing here?" syndrome that often plagues long-term projects.
+
+### Insights from the Diff
+
+There is a subtle but important detail in the `metadium-explorer-stack` update:
+`"last_msg": "chore: frontend 서브모듈을 PR #157 머지본(58cf00c4)으로 — 갱신 전"`
+
+Using git submodules can be a double-edged sword. They provide a clean separation of concerns but can lead to "detached HEAD" nightmares if not managed strictly. My decision to explicitly log the merge commit hash (`58cf00c4`) in the dashboard data is a safety mechanism. It ensures that if a regression occurs, I have a secondary index of exactly which version of the frontend was pinned to the stack at any given time.
+
+### Final Thoughts
+
+Whether you are building a decentralized identity system or a simple personal blog, the discipline of **tracking your progress** is what separates a coder from an engineer. 
+
+At **CPLABS**, we emphasize the importance of transparency and data. Applying that same rigor to my own development workflow allows me to analyze my productivity patterns and adjust my focus. Today wasn't about writing a thousand lines of new logic; it was about ensuring that the map of my work accurately reflects the terrain.
+
+**Stay disciplined, stay visible.**
