@@ -1,25 +1,76 @@
 {
-  "generated_at": "2026-12-16T23:00:01.811Z",
+  "generated_at": "2026-12-17T23:00:01.058Z",
   "machines": [
     {
       "name": "gram-jsong",
       "repos": [
         {
           "name": "metadium-explorer-stack",
-          "last_date": "2026-12-17",
-          "last_msg": "chore: frontend 서브모듈을 PR #162·#163 머지본(a2d6b276)으로 — 로�",
+          "last_date": "2026-12-18",
+          "last_msg": "chore: frontend 서브모듈을 PR #169 머지본으로 — 테스트만(숨김 ",
           "branch": "master",
           "activity": [
-            4,
             5,
             3,
             3,
             2,
             6,
+            9,
             1
           ],
-          "commits_7d": 27,
-          "commits_30d": 51
+          "commits_7d": 33,
+          "commits_30d": 60
+        },
+        {
+          "name": "claude-agent",
+          "last_date": "2026-12-18",
+          "last_msg": "12/18: B/G object gone (explorer r6i migration has no AWS leftovers); chatbot st",
+          "branch": "gram-jsong",
+          "activity": [
+            8,
+            2,
+            14,
+            26,
+            20,
+            20,
+            1
+          ],
+          "commits_7d": 117,
+          "commits_30d": 481
+        },
+        {
+          "name": "jsong1230.github.io",
+          "last_date": "2026-12-17",
+          "last_msg": "Auto-generate daily posts",
+          "branch": "main",
+          "activity": [
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            0
+          ],
+          "commits_7d": 16,
+          "commits_30d": 69
+        },
+        {
+          "name": "booksummary",
+          "last_date": "2026-12-17",
+          "last_msg": "fix: Flux 인체 전수 재검수 · 공개편 해명 댓글 11편 · 예약편 ",
+          "branch": "main",
+          "activity": [
+            1,
+            0,
+            1,
+            0,
+            2,
+            1,
+            0
+          ],
+          "commits_7d": 5,
+          "commits_30d": 26
         },
         {
           "name": "heritageradio",
@@ -31,63 +82,12 @@
             0,
             0,
             0,
-            0,
             2,
+            0,
             0
           ],
           "commits_7d": 2,
-          "commits_30d": 7
-        },
-        {
-          "name": "jsong1230.github.io",
-          "last_date": "2026-12-16",
-          "last_msg": "Auto-generate daily posts",
-          "branch": "main",
-          "activity": [
-            2,
-            3,
-            3,
-            2,
-            2,
-            2,
-            0
-          ],
-          "commits_7d": 16,
-          "commits_30d": 69
-        },
-        {
-          "name": "claude-agent",
-          "last_date": "2026-12-16",
-          "last_msg": "12/16: end-of-day inbox/handover check (2 files, both handled)",
-          "branch": "gram-jsong",
-          "activity": [
-            26,
-            8,
-            2,
-            14,
-            26,
-            20,
-            0
-          ],
-          "commits_7d": 131,
-          "commits_30d": 464
-        },
-        {
-          "name": "booksummary",
-          "last_date": "2026-12-16",
-          "last_msg": "feat: 「자기 앞의 생」(에밀 아자르) 제작·업로드 · 인체 검�",
-          "branch": "main",
-          "activity": [
-            0,
-            1,
-            0,
-            1,
-            0,
-            2,
-            0
-          ],
-          "commits_7d": 6,
-          "commits_30d": 26
+          "commits_30d": 6
         },
         {
           "name": "company-page",
@@ -240,7 +240,7 @@
             0
           ],
           "commits_7d": 0,
-          "commits_30d": 4
+          "commits_30d": 2
         },
         {
           "name": "metadium_homepage",
@@ -844,20 +844,20 @@
       "repos": [
         {
           "name": "claude-agent",
-          "last_date": "2026-12-16",
-          "last_msg": "log 2026-12-17: mail check (moved from 12-16)",
+          "last_date": "2026-12-17",
+          "last_msg": "log 2026-12-17: mail check 8",
           "branch": "mini-jsong",
           "activity": [
-            16,
             10,
             3,
             0,
             33,
             46,
-            20
+            20,
+            16
           ],
           "commits_7d": 128,
-          "commits_30d": 224
+          "commits_30d": 234
         },
         {
           "name": "etri-dataspace-2.1",
@@ -869,8 +869,8 @@
             0,
             0,
             0,
-            0,
             20,
+            0,
             0
           ],
           "commits_7d": 20,
@@ -885,13 +885,13 @@
             0,
             0,
             0,
-            0,
             1,
+            0,
             0,
             0
           ],
           "commits_7d": 1,
-          "commits_30d": 12
+          "commits_30d": 9
         },
         {
           "name": "Carebit",
