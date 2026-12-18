@@ -1,0 +1,45 @@
+---
+title: "Balancing Stability and Agility: Infrastructure Migration and Submodule Management"
+date: "2026-12-18"
+lang: en
+excerpt: "Balancing Stability and Agility: A Day of Infrastructure Migration and Submodule Management  As a CTO and engineer, my daily routine is often a mix of..."
+---
+
+# Balancing Stability and Agility: A Day of Infrastructure Migration and Submodule Management
+
+As a CTO and engineer, my daily routine is often a mix of high-level architectural oversight and "in-the-trenches" technical adjustments. Today was a prime example of this duality—managing a critical infrastructure migration for CPLABS while ensuring the frontend delivery pipeline remains stable.
+
+Here is a summary of today's development work and the technical insights derived from it.
+
+### 1. Infrastructure Cleanup: The Aftermath of Blue/Green Deployment
+One of the most satisfying parts of any migration is the "cleanup" phase. We recently transitioned our explorer to `r6i` instances to optimize performance and cost. In a Blue/Green deployment strategy, the goal is to shift traffic seamlessly, but the risk always lies in "zombie resources"—leftover AWS objects that continue to incur costs or create security holes.
+
+Today, I verified that the Blue/Green deployment objects were completely purged. As noted in the `claude-agent` logs:
+> *“cpblockchain Blue/Green 배포 객체 0건 — bgd-qpsnatj8vooa6cs5 삭제 완료... explorer r6i 전환 AWS 잔여 없음”*
+
+**Technical Insight:** When performing large-scale migrations, I always implement a "Zero-Leftover" checklist. It's easy to forget a NAT gateway, an unused Elastic IP, or a temporary snapshot. Automating the detection of these orphaned resources is key to maintaining a lean cloud infrastructure.
+
+### 2. Managing Frontend Dependencies via Submodules
+On the `metadium-explorer-stack`, I handled a specific update to the frontend submodule. The goal was to merge PR #169, which focused on testing specific UI behaviors—hidden judgments, unregistered tags, and global component placeholders—without altering the core application logic.
+
+```diff
+-Subproject commit ea1be66b2c1fd2c9d3a8256c66b25fa31b11eaba
++Subproject commit dbd03fcd4607993516a64ce52922602c6d6ba974
+```
+
+**The Decision:** I chose to keep these changes isolated to a "test-only" state. In complex Web3 explorers, where data integrity is paramount, introducing UI changes that could accidentally trigger state updates is risky. By treating this as a `chore` and focusing on "placeholders" and "judgment logic," we can validate the UX without risking the stability of the production build.
+
+### 3. Maintaining the "Developer Pulse"
+Finally, I updated my personal dashboard data. While this seems like a simple JSON update, I view my dashboard as a "Developer Pulse" monitor. By tracking commit activity across various repositories (`metadium-explorer-stack`, `claude-agent`, etc.), I can visualize where my cognitive load is shifting.
+
+For instance, seeing the `claude-agent` activity spike (117 commits in 7 days) tells me that the AI-driven automation layer is currently in a high-growth phase, requiring more iterative tuning than the more stable explorer stack.
+
+### Closing Thoughts
+Today wasn't about writing thousands of lines of new code; it was about **stability, verification, and hygiene**. Whether it's ensuring no AWS resources are leaked or carefully pinning a submodule commit, the "boring" parts of engineering are often what prevent catastrophic failures in production.
+
+At CPLABS, we strive for a balance where we can innovate rapidly with AI agents while maintaining the rigorous standards of a blockchain infrastructure provider.
+
+***
+
+**Jeffrey Joo-Han Song**
+CTO & Engineer | Blockchain, Web3, DID, and AI Expert
