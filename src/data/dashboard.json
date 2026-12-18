@@ -1,51 +1,68 @@
 {
-  "generated_at": "2026-12-17T23:00:01.058Z",
+  "generated_at": "2026-12-18T23:00:01.117Z",
   "machines": [
     {
       "name": "gram-jsong",
       "repos": [
         {
-          "name": "metadium-explorer-stack",
-          "last_date": "2026-12-18",
-          "last_msg": "chore: frontend 서브모듈을 PR #169 머지본으로 — 테스트만(숨김 ",
-          "branch": "master",
-          "activity": [
-            5,
-            3,
-            3,
-            2,
-            6,
-            9,
-            1
-          ],
-          "commits_7d": 33,
-          "commits_30d": 60
-        },
-        {
           "name": "claude-agent",
-          "last_date": "2026-12-18",
-          "last_msg": "12/18: B/G object gone (explorer r6i migration has no AWS leftovers); chatbot st",
+          "last_date": "2026-12-19",
+          "last_msg": "12/18: chatbot office path recheck (10022 still closed, temp tunnel kept)",
           "branch": "gram-jsong",
           "activity": [
-            8,
             2,
             14,
             26,
             20,
             20,
+            7,
             1
           ],
-          "commits_7d": 117,
-          "commits_30d": 481
+          "commits_7d": 97,
+          "commits_30d": 478
+        },
+        {
+          "name": "booksummary",
+          "last_date": "2026-12-19",
+          "last_msg": "fix: 예약편 경미 인체 결함 22편 교체 재업로드 · reupload_replac",
+          "branch": "main",
+          "activity": [
+            0,
+            1,
+            0,
+            2,
+            1,
+            0,
+            1
+          ],
+          "commits_7d": 6,
+          "commits_30d": 27
+        },
+        {
+          "name": "metadium-explorer-stack",
+          "last_date": "2026-12-18",
+          "last_msg": "chore: frontend 서브모듈을 PR #172 머지본(b5e87c58)으로 — 테스트�",
+          "branch": "master",
+          "activity": [
+            3,
+            3,
+            2,
+            6,
+            9,
+            3,
+            0
+          ],
+          "commits_7d": 30,
+          "commits_30d": 62
         },
         {
           "name": "jsong1230.github.io",
-          "last_date": "2026-12-17",
+          "last_date": "2026-12-18",
           "last_msg": "Auto-generate daily posts",
           "branch": "main",
           "activity": [
             3,
-            3,
+            2,
             2,
             2,
             2,
@@ -56,23 +73,6 @@
           "commits_30d": 69
         },
         {
-          "name": "booksummary",
-          "last_date": "2026-12-17",
-          "last_msg": "fix: Flux 인체 전수 재검수 · 공개편 해명 댓글 11편 · 예약편 ",
-          "branch": "main",
-          "activity": [
-            1,
-            0,
-            1,
-            0,
-            2,
-            1,
-            0
-          ],
-          "commits_7d": 5,
-          "commits_30d": 26
-        },
-        {
           "name": "heritageradio",
           "last_date": "2026-12-16",
           "last_msg": "[admin] chore(build): w34 주차 빌드 드라이버 (12/28~2027-01-03)",
@@ -81,13 +81,13 @@
             0,
             0,
             0,
-            0,
             2,
+            0,
             0,
             0
           ],
           "commits_7d": 2,
-          "commits_30d": 6
+          "commits_30d": 5
         },
         {
           "name": "company-page",
@@ -240,7 +240,7 @@
             0
           ],
           "commits_7d": 0,
-          "commits_30d": 2
+          "commits_30d": 1
         },
         {
           "name": "metadium_homepage",
@@ -844,20 +844,20 @@
       "repos": [
         {
           "name": "claude-agent",
-          "last_date": "2026-12-17",
-          "last_msg": "log 2026-12-17: mail check 8",
+          "last_date": "2026-12-18",
+          "last_msg": "log 2026-12-19: mail check 1",
           "branch": "mini-jsong",
           "activity": [
-            10,
             3,
             0,
             33,
             46,
             20,
-            16
+            16,
+            18
           ],
-          "commits_7d": 128,
-          "commits_30d": 234
+          "commits_7d": 136,
+          "commits_30d": 249
         },
         {
           "name": "etri-dataspace-2.1",
@@ -868,8 +868,8 @@
             0,
             0,
             0,
-            0,
             20,
+            0,
             0,
             0
           ],
@@ -884,14 +884,14 @@
           "activity": [
             0,
             0,
-            0,
             1,
+            0,
             0,
             0,
             0
           ],
           "commits_7d": 1,
-          "commits_30d": 9
+          "commits_30d": 7
         },
         {
           "name": "Carebit",
