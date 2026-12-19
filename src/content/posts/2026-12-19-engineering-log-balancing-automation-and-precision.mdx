@@ -1,0 +1,41 @@
+---
+title: "Engineering Log: Balancing Automation and Precision"
+date: "2026-12-19"
+lang: en
+excerpt: "Engineering Log: Balancing Automation and Precision  As a CTO, I often find that the most challenging part of a project isn't the initial build, but t..."
+---
+
+# Engineering Log: Balancing Automation and Precision
+
+As a CTO, I often find that the most challenging part of a project isn't the initial build, but the "maintenance of quality" as the system scales. Today's work was a reflection of this—ranging from infrastructure health checks to the meticulous refinement of content delivery.
+
+## 1. Infrastructure: The Persistence of Connectivity
+One of the quiet but critical tasks today involved the `claude-agent` and its connectivity to the office environment. 
+
+In the logs, I noted:
+> `결과: 183.99.76.67:10022 여전히 닫힘. 임시 터널 chatbot-revtunnel-20261217 active 유지. 원복 보류`
+
+When managing remote agents or automated bots, network stability is the foundation. I encountered a situation where a primary port (10022) remained closed. In a production environment at **CPLABS**, we would typically trigger an automated alert and a failover protocol. Here, the technical decision was to maintain a temporary reverse tunnel. 
+
+**Insight:** While "temporary" fixes are often frowned upon in clean code, in real-world engineering, *availability* takes precedence over *architectural purity* during a transition phase. The key is documenting the "temporary" state clearly so it doesn't become a permanent technical debt.
+
+## 2. Content Engineering: The "Reupload & Replace" Logic
+The most significant volume of changes occurred in the `booksummary` repository. This wasn't just about updating text; it was about managing a pipeline of scheduled content.
+
+I had to address minor anatomical defects in AI-generated imagery across 22 scheduled episodes. The technical challenge here is the "Replacement Problem": how do you update content that is already scheduled/uploaded without breaking the link or the sequence?
+
+I utilized and refined a script, `reupload_replace.py`, to automate the swapping of video IDs. Looking at the `TODO.md` diff, you can see a massive update of IDs:
+- `「15소년 표류기」: ApWV-dWGgXk → ipzHoEjh47E`
+- `「순례 주택」: sZ7b9Q6OKsM → 7GU_k7By_EQ`
+
+**Technical Decision:** Instead of manually deleting and re-uploading—which is prone to human error—I opted for a script-based replacement. By updating the metadata in `TODO.md` and `candidates.md` simultaneously, I ensured that the source of truth remains synchronized.
+
+## 3. Data Observability: The Dashboard
+Finally, I updated the `dashboard.json` for my personal site. While this looks like a simple `chore` commit, it serves as my personal "Observability Dashboard."
+
+By tracking `commits_7d` and `commits_30d` across various repositories (`claude-agent`, `metadium-explorer-stack`, etc.), I can visualize my velocity and focus areas. It’s a simple implementation of a KPI dashboard for a solo engineer.
+
+## Final Thoughts
+Today was a reminder that engineering is as much about **curation** as it is about **creation**. Whether it's ensuring a chatbot has a path to its server or ensuring an AI-generated image is anatomically correct, the difference between a "prototype" and a "product" lies in the attention to these final 5% of details.
+
+At **CPLABS**, we always emphasize that the "last mile" of development is where the actual value is delivered to the user. Today's "re-uploads" and "tunnel checks" were exactly that—the last mile.
