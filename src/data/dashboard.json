@@ -1,25 +1,59 @@
 {
-  "generated_at": "2026-12-18T23:00:01.117Z",
+  "generated_at": "2026-12-19T23:00:01.828Z",
   "machines": [
     {
       "name": "gram-jsong",
       "repos": [
         {
-          "name": "claude-agent",
+          "name": "metadium-explorer-stack",
           "last_date": "2026-12-19",
-          "last_msg": "12/18: chatbot office path recheck (10022 still closed, temp tunnel kept)",
-          "branch": "gram-jsong",
+          "last_msg": "chore: frontend·frontend-ws 서브모듈을 Renovate non-major 머지본으로 ",
+          "branch": "master",
+          "activity": [
+            3,
+            2,
+            6,
+            9,
+            3,
+            1,
+            0
+          ],
+          "commits_7d": 25,
+          "commits_30d": 62
+        },
+        {
+          "name": "jsong1230.github.io",
+          "last_date": "2026-12-19",
+          "last_msg": "Auto-generate weekly book post",
+          "branch": "main",
           "activity": [
             2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            0
+          ],
+          "commits_7d": 16,
+          "commits_30d": 70
+        },
+        {
+          "name": "claude-agent",
+          "last_date": "2026-12-19",
+          "last_msg": "12/19: morning inbox check (explorer handover §250 fe #172 merged, no requests)",
+          "branch": "gram-jsong",
+          "activity": [
             14,
             26,
             20,
             20,
             7,
-            1
+            2,
+            0
           ],
-          "commits_7d": 97,
-          "commits_30d": 478
+          "commits_7d": 90,
+          "commits_30d": 476
         },
         {
           "name": "booksummary",
@@ -27,50 +61,16 @@
           "last_msg": "fix: 예약편 경미 인체 결함 22편 교체 재업로드 · reupload_replac",
           "branch": "main",
           "activity": [
-            0,
             1,
             0,
             2,
             1,
             0,
-            1
-          ],
-          "commits_7d": 6,
-          "commits_30d": 27
-        },
-        {
-          "name": "metadium-explorer-stack",
-          "last_date": "2026-12-18",
-          "last_msg": "chore: frontend 서브모듈을 PR #172 머지본(b5e87c58)으로 — 테스트�",
-          "branch": "master",
-          "activity": [
-            3,
-            3,
-            2,
-            6,
-            9,
-            3,
+            1,
             0
           ],
-          "commits_7d": 30,
-          "commits_30d": 62
-        },
-        {
-          "name": "jsong1230.github.io",
-          "last_date": "2026-12-18",
-          "last_msg": "Auto-generate daily posts",
-          "branch": "main",
-          "activity": [
-            3,
-            2,
-            2,
-            2,
-            2,
-            2,
-            0
-          ],
-          "commits_7d": 16,
-          "commits_30d": 69
+          "commits_7d": 5,
+          "commits_30d": 25
         },
         {
           "name": "heritageradio",
@@ -80,8 +80,8 @@
           "activity": [
             0,
             0,
-            0,
             2,
+            0,
             0,
             0,
             0
@@ -121,7 +121,7 @@
             0
           ],
           "commits_7d": 0,
-          "commits_30d": 5
+          "commits_30d": 4
         },
         {
           "name": "metadium-attestator-zkp",
@@ -848,15 +848,15 @@
           "last_msg": "log 2026-12-19: mail check 1",
           "branch": "mini-jsong",
           "activity": [
-            3,
             0,
             33,
             46,
             20,
             16,
-            18
+            18,
+            0
           ],
-          "commits_7d": 136,
+          "commits_7d": 133,
           "commits_30d": 249
         },
         {
@@ -867,8 +867,8 @@
           "activity": [
             0,
             0,
-            0,
             20,
+            0,
             0,
             0,
             0
@@ -883,8 +883,8 @@
           "branch": "main",
           "activity": [
             0,
-            0,
             1,
+            0,
             0,
             0,
             0,
