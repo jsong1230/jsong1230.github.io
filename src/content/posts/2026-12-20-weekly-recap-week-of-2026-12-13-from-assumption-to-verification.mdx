@@ -1,0 +1,52 @@
+---
+title: "Week of 2026-12-13: From Assumption to Verification"
+date: "2026-12-20"
+lang: en
+excerpt: "Weekly Retrospective: The Discipline of Verification and the Architecture of Visibility **Date Range:** 2026-12-13 to 2026-12-20 **Author:** Jeffrey J..."
+tags: ["weekly-recap"]
+---
+
+# Weekly Retrospective: The Discipline of Verification and the Architecture of Visibility
+**Date Range:** 2026-12-13 to 2026-12-20
+**Author:** Jeffrey Joo-Han Song
+
+As I reflect on the past week, the recurring theme has been the transition from **assumption to verification**. In the high-stakes domains of Web3, Decentralized Identity (DID), and AI, the gap between "believing a system is secure" and "proving it is secure" is where the most critical vulnerabilities reside. This week was dedicated to closing those gaps—not through sweeping architectural changes, but through the surgical precision of audits, runbook refinements, and operational observability.
+
+### The Work: Hardening, Migrating, and Synchronizing
+
+My efforts this week were distributed across three primary technical workstreams:
+
+**1. Infrastructure Hardening and Migration**
+A significant portion of my focus was dedicated to the DID-Auth service migration from MySQL to PostgreSQL. The technical challenge here wasn't the data transfer itself, but the orchestration of the cutover. I spent critical time refining the **Migration Runbook**, specifically addressing a race condition in the write-stop sequence to eliminate the "snapshot gap." By ensuring a synchronized stop-snapshot-load-verify sequence, we reduced the risk of data loss during the transition. Additionally, I managed the cleanup phase of a Blue/Green deployment, transitioning our explorer to `r6i` instances to optimize for performance and cost.
+
+**2. Ecosystem Stability: The Metadium Explorer Stack**
+Maintaining a complex stack requires constant synchronization. I spent several days stabilizing the `metadium-explorer-stack` by integrating critical frontend and backend updates (notably PRs #153, #162, and #163). These updates were not merely "chores" but essential refinements to session management, error handling, and state management. Ensuring that submodules are perfectly aligned is the only way to prevent "dependency drift" from compromising the user experience in a production environment.
+
+**3. Operational Observability and Automation**
+I continued the maintenance of my personal engineering dashboard and the connectivity of the `claude-agent`. Whether it was debugging a closed port (10022) or updating my repository velocity data, these tasks serve a larger purpose: **Visibility**. In a fast-paced environment like CPLABS, "invisible progress" is a liability. By quantifying velocity and maintaining real-time connectivity logs, I ensure that technical debt is illuminated before it becomes a blocker.
+
+### Key Technical Insights
+
+*   **The Fallacy of the "Default" State:** The security audit of our AWS accounts reminded me that configuration drift is inevitable. Relying on the assumption that "password authentication is disabled" is a risk; only an automated, verifiable audit provides true security.
+*   **Runbooks as Code:** A migration is only as successful as its runbook. The move from MySQL to PostgreSQL highlighted that the "human element" of a migration—the timing of the snapshot and the verification of the load—is where the highest risk of failure exists.
+*   **The Value of the "Chore":** Submodule updates and dashboard refreshes are often viewed as low-value tasks. However, in a distributed Web3 architecture, these "chores" are actually the glue that maintains system integrity and developer velocity.
+
+### Looking Ahead
+
+As we move into the final stretch of the year, my focus will shift toward validating the stability of the newly migrated DID-Auth infrastructure and ensuring that the Metadium Explorer remains performant under load. 
+
+The goal for the coming week is to move beyond manual verification and further automate our security posture checks. If we can turn our "Verification" process into a continuous telemetry stream, we can move from reactive hardening to proactive resilience. The objective remains clear: build systems that are not only functional but are provably secure and transparently managed.
+
+---
+
+### This week's posts
+
+- [Engineering Log: Precision in Security Filtering and Stack Synchronization](/writing/2026-12-13-engineering-log-precision-in-security-filtering-and-stack-synchronization)
+- [Week of 2026-12-06: Visibility and Security](/writing/2026-12-13-weekly-recap-week-of-2026-12-06-visibility-and-security)
+- [From Assumption to Verification: Hardening Infrastructure Through Security Audits](/writing/2026-12-14-from-assumption-to-verification-hardening-infrastructure-through-security-audits)
+- [Precision in the Cutover: Refining the DID-Auth Migration Runbook](/writing/2026-12-15-precision-in-the-cutover-refining-the-did-auth-migration-runbook)
+- [The Art of Visibility: Maintaining the Engineering Dashboard](/writing/2026-12-16-the-art-of-visibility-maintaining-the-engineering-dashboard)
+- [Engineering Log: Strengthening Authentication and Maintaining the Ecosystem](/writing/2026-12-17-engineering-log-strengthening-authentication-and-maintaining-the-ecosystem)
+- [Balancing Stability and Agility: Infrastructure Migration and Submodule Management](/writing/2026-12-18-balancing-stability-and-agility-infrastructure-migration-and-submodule-management)
+- [Engineering Log: Balancing Automation and Precision](/writing/2026-12-19-engineering-log-balancing-automation-and-precision)
+- [Maintaining the Pulse: The Importance of Data-Driven Engineering Visibility](/writing/2026-12-20-maintaining-the-pulse-the-importance-of-data-driven-engineering-visibility)
