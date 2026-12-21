@@ -1,0 +1,47 @@
+---
+title: "The Value of Quantifying Development Velocity"
+date: "2026-12-21"
+lang: en
+excerpt: "Engineering Log: The Value of Quantifying Development Velocity  As a CTO and engineer with over two decades of experience, I’ve learned that the most ..."
+---
+
+# Engineering Log: The Value of Quantifying Development Velocity
+
+As a CTO and engineer with over two decades of experience, I’ve learned that the most dangerous phase of a project isn't the initial build—it's the "invisible plateau." This is the period where the team feels busy, but the actual velocity of the product is stagnating. To combat this, I’ve always been a proponent of data-driven engineering management.
+
+Today’s work was a routine but essential update to my personal development dashboard (`jsong1230.github.io`). While a `chore: Update dashboard data` commit might seem trivial at first glance, the underlying logic of tracking these metrics is where the real engineering insight lies.
+
+### The Technical Approach: Automated Visibility
+
+The change involves updating `src/data/dashboard.json`, which serves as the data layer for my activity visualization. By tracking `commits_7d`, `commits_30d`, and daily `activity` arrays, I am essentially building a low-latency telemetry system for my own productivity.
+
+Looking at the diff, we can see the movement across several critical repositories:
+
+```json
+"name": "metadium-explorer-stack",
+"last_date": "2026-12-20",
+"last_msg": "chore: frontend·frontend-ws 서브모듈을 PR #173(b9aa0285, three 제거·Ren",
+"commits_7d": 25,
+"commits_30d": 63
+```
+
+The `metadium-explorer-stack` continues to show steady momentum. The specific mention of removing dependencies (like `three`) in the commit message reflects a key technical decision I often advocate for at **CPLABS**: **aggressive dependency pruning**. In complex Web3 explorers, every unnecessary library increases the attack surface and bloats the bundle size. If a library isn't providing core value, removing it is a "feature" in itself.
+
+### Insights from the Data
+
+The most interesting part of today's update is the activity spike in the `claude-agent` repository. With `commits_30d` hovering around 470, it's clear that AI agent orchestration is currently the primary engine of my technical exploration. 
+
+Integrating AI into the development workflow isn't just about writing code faster; it's about changing the architecture of how we solve problems. When I see a high commit frequency in an agent-based repo, it usually indicates a cycle of "Prompt $\rightarrow$ Test $\rightarrow$ Refine," which is the new iterative loop of the AI era.
+
+### Reflections on Engineering Management
+
+Throughout my career, from early blockchain implementations to leading teams at **CPLABS**, I've found that what isn't measured cannot be improved. Whether it's a corporate KPI or a personal JSON file, quantifying "work" helps distinguish between *activity* (being busy) and *progress* (moving the needle).
+
+Updating this dashboard is my way of performing a "Daily Stand-up" with myself. It forces me to look at the distribution of my efforts: Am I spending too much time on maintenance (`chore`) and not enough on innovation? Is the velocity of my core projects sustainable?
+
+**Key Takeaways from Today:**
+1. **Prune Ruthlessly:** Removing unused dependencies is as important as adding new features.
+2. **Embrace AI Iteration:** The high velocity in AI agent development is a sign of the shifting paradigm in software engineering.
+3. **Measure to Manage:** Data-driven visibility prevents the "invisible plateau."
+
+Until tomorrow, keep coding and keep measuring.
