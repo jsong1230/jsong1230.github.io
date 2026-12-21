@@ -1,76 +1,93 @@
 {
-  "generated_at": "2026-12-20T23:00:02.006Z",
+  "generated_at": "2026-12-21T23:00:01.796Z",
   "machines": [
     {
       "name": "gram-jsong",
       "repos": [
         {
-          "name": "metadium-explorer-stack",
-          "last_date": "2026-12-20",
-          "last_msg": "chore: frontend·frontend-ws 서브모듈을 PR #173(b9aa0285, three 제거·Ren",
+          "name": "validator",
+          "last_date": "2026-12-21",
+          "last_msg": "런북: 구 relayer 컨테이너 v303·v310 삭제(12/21 소장님 승인) — �",
           "branch": "master",
           "activity": [
+            0,
+            0,
+            0,
+            0,
+            0,
             2,
+            0
+          ],
+          "commits_7d": 2,
+          "commits_30d": 6
+        },
+        {
+          "name": "metadium-explorer-stack",
+          "last_date": "2026-12-21",
+          "last_msg": "chore: frontend·frontend-ws 서브모듈을 PR #176(7da33453)·ws #50(81a19167)",
+          "branch": "master",
+          "activity": [
             6,
             9,
             3,
             1,
             1,
+            3,
             0
           ],
           "commits_7d": 25,
-          "commits_30d": 63
+          "commits_30d": 66
         },
         {
           "name": "jsong1230.github.io",
-          "last_date": "2026-12-20",
-          "last_msg": "Auto-generate weekly recap",
+          "last_date": "2026-12-21",
+          "last_msg": "Auto-generate daily posts",
           "branch": "main",
           "activity": [
             2,
             2,
             2,
+            3,
+            3,
             2,
-            3,
-            3,
             0
           ],
           "commits_7d": 16,
-          "commits_30d": 71
+          "commits_30d": 70
         },
         {
           "name": "claude-agent",
-          "last_date": "2026-12-20",
-          "last_msg": "12/20: inbox check (explorer handover §251 bot PRs merged, prod deploy pending ",
+          "last_date": "2026-12-21",
+          "last_msg": "12/21: end-of-day inbox check (explorer Renovate follow-ups closed, open PRs 0);",
           "branch": "gram-jsong",
           "activity": [
-            26,
             20,
             20,
             7,
             2,
             1,
+            5,
             0
           ],
-          "commits_7d": 89,
-          "commits_30d": 470
+          "commits_7d": 77,
+          "commits_30d": 474
         },
         {
           "name": "booksummary",
-          "last_date": "2026-12-19",
-          "last_msg": "fix: 예약편 경미 인체 결함 22편 교체 재업로드 · reupload_replac",
+          "last_date": "2026-12-21",
+          "last_msg": "docs: 망원동 브라더스 썸네일 4명으로 교체 기록",
           "branch": "main",
           "activity": [
-            0,
             2,
             1,
             0,
             1,
             0,
+            2,
             0
           ],
-          "commits_7d": 5,
-          "commits_30d": 24
+          "commits_7d": 6,
+          "commits_30d": 25
         },
         {
           "name": "heritageradio",
@@ -78,8 +95,8 @@
           "last_msg": "[admin] chore(build): w34 주차 빌드 드라이버 (12/28~2027-01-03)",
           "branch": "dev",
           "activity": [
-            0,
             2,
+            0,
             0,
             0,
             0,
@@ -105,23 +122,6 @@
           ],
           "commits_7d": 0,
           "commits_30d": 1
-        },
-        {
-          "name": "validator",
-          "last_date": "2026-12-07",
-          "last_msg": "런북: relayer v3.1.0 적용(12/7) — 스펙·권장 config·롤백 자원",
-          "branch": "master",
-          "activity": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "commits_7d": 0,
-          "commits_30d": 4
         },
         {
           "name": "metadium-attestator-zkp",
@@ -844,20 +844,20 @@
       "repos": [
         {
           "name": "claude-agent",
-          "last_date": "2026-12-20",
-          "last_msg": "log 2026-12-20: mail check 2",
+          "last_date": "2026-12-21",
+          "last_msg": "log: mail check",
           "branch": "mini-jsong",
           "activity": [
-            33,
             46,
             20,
             16,
             18,
             0,
-            2
+            2,
+            23
           ],
-          "commits_7d": 135,
-          "commits_30d": 251
+          "commits_7d": 129,
+          "commits_30d": 274
         },
         {
           "name": "etri-dataspace-2.1",
@@ -865,8 +865,8 @@
           "last_msg": "docs: slide 15 label IETF Token Status List (CEO review)",
           "branch": "main",
           "activity": [
-            0,
             20,
+            0,
             0,
             0,
             0,
@@ -882,7 +882,7 @@
           "last_msg": "README: 지난 12/6 스크린골프 진행 중에서 제거",
           "branch": "main",
           "activity": [
-            1,
+            0,
             0,
             0,
             0,
@@ -890,7 +890,7 @@
             0,
             0
           ],
-          "commits_7d": 1,
+          "commits_7d": 0,
           "commits_30d": 5
         },
         {
