@@ -1,9 +1,60 @@
 {
-  "generated_at": "2026-12-21T23:00:01.796Z",
+  "generated_at": "2026-12-22T23:00:01.799Z",
   "machines": [
     {
       "name": "gram-jsong",
       "repos": [
+        {
+          "name": "claude-agent",
+          "last_date": "2026-12-23",
+          "last_msg": "12/23: security-live.service switched to gram-watch role (approved); CTO key cal",
+          "branch": "gram-jsong",
+          "activity": [
+            20,
+            7,
+            2,
+            1,
+            5,
+            10,
+            2
+          ],
+          "commits_7d": 67,
+          "commits_30d": 485
+        },
+        {
+          "name": "booksummary",
+          "last_date": "2026-12-23",
+          "last_msg": "docs: 공개편 썸네일 이음선 보정 86편 기록",
+          "branch": "main",
+          "activity": [
+            1,
+            0,
+            1,
+            0,
+            2,
+            0,
+            1
+          ],
+          "commits_7d": 7,
+          "commits_30d": 25
+        },
+        {
+          "name": "jsong1230.github.io",
+          "last_date": "2026-12-22",
+          "last_msg": "Auto-generate daily posts",
+          "branch": "main",
+          "activity": [
+            2,
+            2,
+            3,
+            3,
+            2,
+            2,
+            0
+          ],
+          "commits_7d": 16,
+          "commits_30d": 69
+        },
         {
           "name": "validator",
           "last_date": "2026-12-21",
@@ -14,8 +65,8 @@
             0,
             0,
             0,
-            0,
             2,
+            0,
             0
           ],
           "commits_7d": 2,
@@ -27,67 +78,16 @@
           "last_msg": "chore: frontend·frontend-ws 서브모듈을 PR #176(7da33453)·ws #50(81a19167)",
           "branch": "master",
           "activity": [
-            6,
             9,
             3,
             1,
             1,
             3,
+            0,
             0
           ],
-          "commits_7d": 25,
+          "commits_7d": 23,
           "commits_30d": 66
-        },
-        {
-          "name": "jsong1230.github.io",
-          "last_date": "2026-12-21",
-          "last_msg": "Auto-generate daily posts",
-          "branch": "main",
-          "activity": [
-            2,
-            2,
-            2,
-            3,
-            3,
-            2,
-            0
-          ],
-          "commits_7d": 16,
-          "commits_30d": 70
-        },
-        {
-          "name": "claude-agent",
-          "last_date": "2026-12-21",
-          "last_msg": "12/21: end-of-day inbox check (explorer Renovate follow-ups closed, open PRs 0);",
-          "branch": "gram-jsong",
-          "activity": [
-            20,
-            20,
-            7,
-            2,
-            1,
-            5,
-            0
-          ],
-          "commits_7d": 77,
-          "commits_30d": 474
-        },
-        {
-          "name": "booksummary",
-          "last_date": "2026-12-21",
-          "last_msg": "docs: 망원동 브라더스 썸네일 4명으로 교체 기록",
-          "branch": "main",
-          "activity": [
-            2,
-            1,
-            0,
-            1,
-            0,
-            2,
-            0
-          ],
-          "commits_7d": 6,
-          "commits_30d": 25
         },
         {
           "name": "heritageradio",
@@ -95,7 +95,7 @@
           "last_msg": "[admin] chore(build): w34 주차 빌드 드라이버 (12/28~2027-01-03)",
           "branch": "dev",
           "activity": [
-            2,
+            0,
             0,
             0,
             0,
@@ -844,20 +844,20 @@
       "repos": [
         {
           "name": "claude-agent",
-          "last_date": "2026-12-21",
+          "last_date": "2026-12-22",
           "last_msg": "log: mail check",
           "branch": "mini-jsong",
           "activity": [
-            46,
             20,
             16,
             18,
             0,
             2,
-            23
+            23,
+            16
           ],
-          "commits_7d": 129,
-          "commits_30d": 274
+          "commits_7d": 95,
+          "commits_30d": 290
         },
         {
           "name": "etri-dataspace-2.1",
@@ -865,7 +865,7 @@
           "last_msg": "docs: slide 15 label IETF Token Status List (CEO review)",
           "branch": "main",
           "activity": [
-            20,
+            0,
             0,
             0,
             0,
@@ -873,7 +873,7 @@
             0,
             0
           ],
-          "commits_7d": 20,
+          "commits_7d": 0,
           "commits_30d": 20
         },
         {
