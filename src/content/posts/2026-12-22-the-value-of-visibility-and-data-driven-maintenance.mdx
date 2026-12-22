@@ -1,0 +1,59 @@
+---
+title: "The Value of Visibility and Data-Driven Maintenance"
+date: "2026-12-22"
+lang: en
+excerpt: "Engineering Log: The Value of Visibility and Data-Driven Maintenance  As a CTO and engineer with over two decades in the trenches—spanning the evoluti..."
+---
+
+# Engineering Log: The Value of Visibility and Data-Driven Maintenance
+
+As a CTO and engineer with over two decades in the trenches—spanning the evolution of blockchain, Web3, and now the integration of AI—I’ve learned that the most dangerous part of any system is the "invisible" part. Whether it's a hidden memory leak in a validator node or a stale dependency in a frontend stack, what you cannot measure, you cannot manage.
+
+Today's work was centered around updating the dashboard data for my personal engineering hub (`jsong1230.github.io`). While a `chore: Update dashboard data` commit might seem trivial at first glance, it represents a critical practice in high-level engineering: **Continuous Observability.**
+
+### Solving the "Staleness" Problem
+
+In a fast-paced environment like **CPLABS**, where we manage complex infrastructure including validators and explorers, the delta between "what we think is happening" and "what is actually happening" can grow rapidly. 
+
+By automating the updates to `dashboard.json`, I am maintaining a real-time snapshot of repository activity. Looking at today's diff, we can see the shift in focus:
+
+```json
+- "name": "metadium-explorer-stack",
+- "last_date": "2026-12-20",
+- "last_msg": "chore: frontend·frontend-ws 서브모듈을 PR #173..."
++ "name": "metadium-explorer-stack",
++ "last_date": "2026-12-21",
++ "last_msg": "chore: frontend·frontend-ws 서브모듈을 PR #176..."
+```
+
+The update reflects the resolution of several PRs and the synchronization of submodules. In large-scale Web3 projects, submodule drift is a common pain point. Tracking these updates via a dashboard ensures that the "last known good state" is always visible to the team.
+
+### Technical Decisions: Data-Driven Activity Tracking
+
+The decision to track `activity` as an array of integers (representing commit frequency over a rolling window) rather than just a total count is intentional. 
+
+Total commit counts are vanity metrics. However, the *distribution* of activity—the peaks and valleys—tells a story. For instance, seeing the `claude-agent` activity shift from 26 to 20 but maintaining a high 30-day count (474 commits) indicates a transition from a "heavy build phase" to a "stabilization and refinement phase." 
+
+This is a pattern I've applied throughout my career at **CPLABS**: moving away from binary "done/not done" reporting toward trend analysis.
+
+### Insights from the Diff
+
+One interesting detail in today's update is the addition of the `validator` repo to the active tracking list:
+
+```json
++ {
++   "name": "validator",
++   "last_date": "2026-12-21",
++   "last_msg": "런북: 구 relayer 컨테이너 v303·v310 삭제(12/21 소장님 승인)",
++   "branch": "master",
++   ...
++ }
+```
+
+This commit specifically references the deletion of old relayer containers and the update of the "Runbook." In the world of DID and blockchain infrastructure, the **Runbook** is the single most important document. When a node goes down at 3 AM, you don't want to be guessing; you want a documented procedure. Updating the runbook alongside the infrastructure change is a non-negotiable standard for production-grade engineering.
+
+### Final Thoughts
+
+Engineering is not just about writing new features; it is about the discipline of maintenance. Whether it's cleaning up old containers or updating a JSON file to reflect current progress, these "chore" tasks are what prevent technical debt from compounding.
+
+By maintaining this dashboard, I ensure that my focus remains aligned with the project's needs and that no repository—no matter how small—falls into the "dark zone" of neglect.
