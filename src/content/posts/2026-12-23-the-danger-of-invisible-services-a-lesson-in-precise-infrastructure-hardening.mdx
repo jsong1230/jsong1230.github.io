@@ -1,0 +1,58 @@
+---
+title: "The Danger of \"Invisible\" Services: A Lesson in Precise Infrastructure Hardening"
+date: "2026-12-23"
+lang: en
+excerpt: "Engineering Log: The Danger of \"Invisible\" Services and the Art of Precise Hardening  As a CTO, one of the most challenging aspects of infrastructure ..."
+---
+
+# Engineering Log: The Danger of "Invisible" Services and the Art of Precise Hardening
+
+As a CTO, one of the most challenging aspects of infrastructure management isn't building the system—it's ensuring that the "inventory" of what is actually running matches the "documentation" in your head. Today was a stark reminder of this reality.
+
+## The "Invisible" Service: A Lesson in Inventory Management
+
+I am currently in the process of hardening the CTO keys across our AWS environments at **CPLABS**. The goal is simple: move all read-only operations from a powerful root-level CTO key to a restricted `gram-watch` role.
+
+I had already completed "Phase 2" (Inventory and Transition), believing that all cron jobs had been migrated. However, while monitoring CloudTrail, I noticed a persistent heartbeat: a series of calls to the CTO key every 10 minutes across seven accounts.
+
+**The Culprit:** `security-live.service`.
+
+This wasn't a cron job; it was a `systemd` user service. Because my initial inventory focused on `crontab`, this service remained "invisible." If I had proceeded to Phase 5 (disabling the CTO key), the CEO's security dashboard would have gone dark instantly.
+
+### The Technical Fix: Drop-in Configuration
+Rather than modifying the main unit file—which can be overwritten during updates—I opted for a `systemd` drop-in configuration. This is a cleaner engineering approach that separates the service logic from the environment configuration.
+
+```bash
+# snippet from phase2b-security-live-switch.sh
+mkdir -p "$D"
+cat > "$D/watch.conf" <<'EOF'
+[Service]
+Environment=AWS_CONFIG_FILE=/home/jsong/.aws/watch-config
+Environment=AWS_SHARED_CREDENTIALS_FILE=/home/jsong/.aws/watch-credentials
+EOF
+```
+
+By injecting the `AWS_CONFIG_FILE` and `AWS_SHARED_CREDENTIALS_FILE` environment variables, I forced the service to use the restricted `gram-watch` role without altering the core application code.
+
+## The "False Alarm" and the Value of Canary Keys
+
+During the investigation, I triggered a high-severity alert: **"Canary Key Accessed."** 
+
+For a moment, it looked like a breach. However, a quick diff of the User Agent (UA) and source IP revealed it was me. I had run a loop to verify the identity of several static profiles, and one of those profiles was actually a "canary" (a honey-pot key designed to alert us if touched).
+
+While it was a false alarm, it served as a critical **positive control**. It proved that the `canary-watch` system was functioning perfectly, detecting the call and notifying me via Telegram within two minutes. The insight here is simple: *Your monitoring is only as good as your last successful test.*
+
+## Beyond the Infrastructure: Precision in Content
+
+On a different note, I spent some time on the `booksummary` project, performing a surgical correction on 86 YouTube thumbnails. Using a script to detect brightness discrepancies (luminance steps) at the 70% horizontal mark, I was able to normalize the visual consistency of the series. 
+
+Whether it's an AWS IAM policy or a thumbnail gradient, the principle is the same: **Measure, verify, and apply precisely.**
+
+## Final Thoughts
+
+Today's work reinforced three key engineering insights:
+1. **Inventory is never complete:** Always check `systemd`, `init.d`, and hidden environment variables, not just the obvious cron jobs.
+2. **Avoid "Big Bang" deletions:** Never disable a key based on a checklist alone. Use a "gate"—in this case, a 24-hour window of zero CloudTrail hits—before pulling the plug.
+3. **Embrace the False Alarm:** A false positive from a security probe is a confirmation that the alarm system works.
+
+Moving forward, I'll be applying a stricter "24h Zero-Call Gate" before any final key decommissioning at **CPLABS**.
