@@ -1,0 +1,50 @@
+---
+title: "Precision in Delivery: Software Releases and AI Content Audits"
+date: "2026-12-24"
+lang: en
+excerpt: "[DevLog] Precision in Delivery: From Release Builds to AI Content Audits  As a CTO and engineer, I’ve learned that the \"last mile\" of any project—whet..."
+---
+
+# [DevLog] Precision in Delivery: From Release Builds to AI Content Audits
+
+As a CTO and engineer, I’ve learned that the "last mile" of any project—whether it's a software release or a content pipeline—is where the most critical errors hide. Today was a day dedicated to that last mile: verifying a production release for a blockchain engine and performing a rigorous quality audit on AI-generated content.
+
+## 1. The Mission-Critical Release: go-metadium m1.3.1
+
+The primary technical focus today was the release build of `go-metadium m1.3.1`. In the world of blockchain infrastructure, a release isn't just about merging code; it's about absolute reproducibility and verification.
+
+**The Technical Workflow:**
+I managed the build process on `jsong-cicd-01`, ensuring that both the RocksDB and LevelDB engines were compiled and verified. The key was the verification script (`verify-m131.sh`), which checked for:
+- **Exact Versioning:** `1.3.1-stable` and Go version `1.26.12`.
+- **Commit Integrity:** Ensuring the build matched SHA `73bbdc26`.
+- **Banner Verification:** Confirming the correct heights for Doraji Mainnet and Testnet.
+
+**Insight from the Diff:**
+One interesting detail emerged during the verification of the `NEEDED` libraries. I noticed a previous note from the m1.3.0 release mentioning a `libzstd` requirement. Upon checking the current build, I corrected this:
+> *"m1.3.0 회신(10/28)의 「libzstd 필요」는 오기. 두 버전 모두 NEEDED 에 없다"*
+
+This is a small but vital correction. In production environments, telling a client they need a library that isn't actually required can lead to unnecessary dependency hell or security vulnerabilities.
+
+Once verified, the hash tables (MD5/SHA256) were sent to **CPLABS**. This rigorous "hash-matching" process is the only way to guarantee that the binary received is exactly the binary built.
+
+## 2. The AI Hallucination Audit: NotebookLM & Generative Art
+
+Parallel to the engineering work, I spent significant time on the `booksummary` project, specifically auditing content generated via NotebookLM and AI image generators.
+
+**The Problem:**
+AI is an incredible accelerator, but it lacks "contextual truth." When generating summaries and visuals for classic literature, the AI often hallucinates cultural and historical details.
+
+**The Findings:**
+Looking at the `nlm_findings_public_2026-12-23.txt` diff, the errors were stark. We found:
+- **Cultural Anachronisms:** A story set in 1930s Korea showing characters as 18th-century Westerners or modern people in high-rise apartments.
+- **Critical Content Mismatches:** In the most severe cases, the AI generated a historical analysis of the March 1st Movement instead of summarizing the novel *Mansejeon*.
+- **Visual "Gibberish":** AI-generated text in images often results in "meaningless characters" (pseudo-Hangeul/Hanja) that look correct at a glance but are nonsense upon inspection.
+
+**The Decision:**
+I categorized these errors by severity (뚜렷/경미). For the "Severe" (뚜렷) cases—such as the Palestine flag appearing in a 3.1 Movement context or total content mismatch—the decision was made to mark them for manual Studio editing or total deletion.
+
+## Final Thoughts
+
+Today's work highlights a recurring theme in my 20-year career: **Verification is as important as Creation.**
+
+Whether it is verifying the SHA of a Go binary for **CPLABS** or verifying the historical accuracy of an AI-generated image, the goal is the same—eliminating the gap between "it seems to work" and "it is correct." As we integrate more AI into our workflows, the role of the expert shifts from *producer* to *curator and auditor*. The value is no longer in the ability to generate, but in the ability to discern.
