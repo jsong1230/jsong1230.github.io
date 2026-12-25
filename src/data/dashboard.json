@@ -1,34 +1,17 @@
 {
-  "generated_at": "2026-12-24T23:00:01.762Z",
+  "generated_at": "2026-12-25T23:00:01.296Z",
   "machines": [
     {
       "name": "gram-jsong",
       "repos": [
         {
-          "name": "heritageradio",
-          "last_date": "2026-12-24",
-          "last_msg": "[admin] chore(build): w35 주차 빌드 드라이버 (2027-01-04~01-10)",
-          "branch": "dev",
-          "activity": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            1,
-            0
-          ],
-          "commits_7d": 1,
-          "commits_30d": 6
-        },
-        {
           "name": "jsong1230.github.io",
-          "last_date": "2026-12-24",
+          "last_date": "2026-12-25",
           "last_msg": "Auto-generate daily posts",
           "branch": "main",
           "activity": [
             3,
-            3,
+            2,
             2,
             2,
             2,
@@ -40,37 +23,54 @@
         },
         {
           "name": "claude-agent",
-          "last_date": "2026-12-24",
-          "last_msg": "12/24: worklogs registered (3.5h), sync progress rechecked at 11:50",
+          "last_date": "2026-12-25",
+          "last_msg": "12/25: node 46 gmet kept running through the libc6 auto-update, restart exclusio",
           "branch": "gram-jsong",
           "activity": [
-            2,
             1,
             5,
             10,
             11,
             6,
+            5,
             0
           ],
-          "commits_7d": 41,
-          "commits_30d": 471
+          "commits_7d": 39,
+          "commits_30d": 441
         },
         {
           "name": "booksummary",
-          "last_date": "2026-12-24",
-          "last_msg": "docs: 공개편 NLM 구간 검수 결과·해명 댓글 27편·Studio 편집 대",
+          "last_date": "2026-12-25",
+          "last_msg": "docs: 공개편 6편 Studio 편집 완료·5편 제목/설명 정리 기록, Stu",
           "branch": "main",
           "activity": [
-            1,
             0,
             2,
             0,
             1,
             1,
+            1,
             0
           ],
           "commits_7d": 5,
-          "commits_30d": 25
+          "commits_30d": 26
+        },
+        {
+          "name": "heritageradio",
+          "last_date": "2026-12-24",
+          "last_msg": "[admin] chore(build): w35 주차 빌드 드라이버 (2027-01-04~01-10)",
+          "branch": "dev",
+          "activity": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "commits_7d": 1,
+          "commits_30d": 6
         },
         {
           "name": "validator",
@@ -79,15 +79,15 @@
           "branch": "master",
           "activity": [
             0,
-            0,
             2,
             0,
             1,
             0,
+            0,
             0
           ],
           "commits_7d": 3,
-          "commits_30d": 7
+          "commits_30d": 6
         },
         {
           "name": "metadium-explorer-stack",
@@ -96,15 +96,15 @@
           "branch": "master",
           "activity": [
             1,
-            1,
             3,
             0,
             1,
             0,
+            0,
             0
           ],
-          "commits_7d": 8,
-          "commits_30d": 67
+          "commits_7d": 6,
+          "commits_30d": 66
         },
         {
           "name": "company-page",
@@ -844,20 +844,20 @@
       "repos": [
         {
           "name": "claude-agent",
-          "last_date": "2026-12-24",
-          "last_msg": "log: mail check 12/24 10:42",
+          "last_date": "2026-12-25",
+          "last_msg": "notes: Inha PT rehearsal 1 minutes, log 12/25",
           "branch": "mini-jsong",
           "activity": [
-            18,
             0,
             2,
             23,
             16,
             9,
+            3,
             2
           ],
-          "commits_7d": 70,
-          "commits_30d": 295
+          "commits_7d": 55,
+          "commits_30d": 288
         },
         {
           "name": "etri-dataspace-2.1",
