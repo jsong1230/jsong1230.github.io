@@ -1,0 +1,46 @@
+---
+title: "Engineering the Intersection of Content and Data: A Day of Iteration"
+date: "2026-12-27"
+lang: en
+excerpt: "Engineering the Intersection of Content and Data: A Day of Iteration  As a CTO, I’ve always believed that the most sustainable way to scale any produc..."
+---
+
+# Engineering the Intersection of Content and Data: A Day of Iteration
+
+As a CTO, I’ve always believed that the most sustainable way to scale any product—whether it's a blockchain protocol at **CPLABS** or a content pipeline—is through a rigorous, data-driven feedback loop. Today’s work was a perfect reflection of this philosophy. I spent my time balancing high-level dashboard maintenance with the granular "QC" (Quality Control) of a content production pipeline.
+
+Here is a summary of today's technical movements and the insights derived from them.
+
+## 1. The Dashboard: Visualizing Velocity
+I started the day with a routine but essential update to my personal engineering dashboard (`jsong1230.github.io`). While updating `dashboard.json` seems like a simple chore, it serves a deeper purpose: **velocity tracking**.
+
+By tracking commits across various repositories—from `claude-agent` to `heritageradio`—I can visualize where my cognitive load is being spent. For instance, seeing the activity spikes in the `claude-agent` repo confirms that the integration and sync progress for testnet nodes is currently the primary technical bottleneck. In any complex system, knowing *where* the effort is flowing is just as important as the effort itself.
+
+## 2. The "Book Summary" Pipeline: Data-Driven Content
+The bulk of today's deep work happened in the `booksummary` repository. For those unfamiliar, this isn't just about summarizing books; it's an exercise in **algorithmic content selection**.
+
+### The Problem: High Competition vs. Low Demand
+The goal is to identify books that have a high "demand-to-competition" ratio. I encountered a classic optimization problem: some books look promising on paper but fail upon "re-measurement."
+
+Looking at the diff in `data/candidates.md`, you can see a clear decision-making process:
+- **The Failure:** 「맡겨진 소녀」(The Quiet Girl) was dropped. The competition jumped from 3,560 to over 6,000, crashing the efficiency score to **0.39**.
+- **The Win:** 「허삼관 매혈기」(Chronicle of a Blood Merchant) was greenlit. Re-measurement showed a demand of 1,940 against a competition of 1,274, resulting in a strong score of **1.52**.
+
+**Technical Decision:** I’ve implemented a "re-measurement" phase. In the world of SEO and content discovery, data is volatile. Relying on a single snapshot is a recipe for failure. By validating the demand/competition ratio a second time before committing production resources, I reduce the waste of expensive GPU/rendering time.
+
+### The QC Process: Cleaning the Source
+One of the most interesting parts of the update was the refinement of the NotebookLM source list. I added a strict filtering logic to the source documents for the new project:
+
+> *“Principle: Only documents/reviews containing the ending. Exclude author documents... Exclude historical explanations (Cultural Revolution/Great Leap Forward) as they skew the review toward history lessons.”*
+
+This is essentially **data cleaning for LLMs**. If you feed a model a history textbook when you want a plot summary, the output will be an academic essay rather than a compelling narrative. By pruning the "noise" (interviews, religious essays, AI-generated wikis), I ensure the grounding data is high-signal.
+
+## Final Insights
+Whether I am architecting a DID system at **CPLABS** or automating a book summary channel, the core engineering principle remains the same: **Garbage In, Garbage Out (GIGO).**
+
+Today's work was about tightening the filters—both in the data used to select the topic and the data used to generate the content. When you treat content creation as a data pipeline, you stop guessing and start calculating.
+
+**Current Status:**
+- Dashboard updated ✅
+- 「허삼관 매혈기」 production complete & scheduled (2027-02-11) ✅
+- Next candidates (11th round 5th/6th) validated ✅
