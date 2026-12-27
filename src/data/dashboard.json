@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-12-26T23:00:01.800Z",
+  "generated_at": "2026-12-27T23:00:01.451Z",
   "machines": [
     {
       "name": "gram-jsong",
       "repos": [
+        {
+          "name": "jsong1230.github.io",
+          "last_date": "2026-12-27",
+          "last_msg": "Auto-generate weekly recap",
+          "branch": "main",
+          "activity": [
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            0
+          ],
+          "commits_7d": 16,
+          "commits_30d": 71
+        },
         {
           "name": "booksummary",
           "last_date": "2026-12-27",
           "last_msg": "feat: 「허삼관 매혈기」 제작·업로드(2027-02-11 예약) 기록, 제",
           "branch": "main",
           "activity": [
-            2,
             0,
             1,
             1,
             1,
             0,
-            1
-          ],
-          "commits_7d": 6,
-          "commits_30d": 27
-        },
-        {
-          "name": "jsong1230.github.io",
-          "last_date": "2026-12-26",
-          "last_msg": "Auto-generate weekly book post",
-          "branch": "main",
-          "activity": [
-            2,
-            2,
-            2,
-            2,
-            2,
-            3,
+            1,
             0
           ],
-          "commits_7d": 16,
-          "commits_30d": 70
+          "commits_7d": 6,
+          "commits_30d": 26
         },
         {
           "name": "claude-agent",
@@ -44,16 +44,16 @@
           "last_msg": "12/26: m1.3.1 full sync progress checked, both testnet nodes passed the Applepie",
           "branch": "gram-jsong",
           "activity": [
-            5,
             10,
             11,
             6,
             5,
             1,
+            0,
             0
           ],
-          "commits_7d": 39,
-          "commits_30d": 433
+          "commits_7d": 38,
+          "commits_30d": 429
         },
         {
           "name": "heritageradio",
@@ -63,8 +63,8 @@
           "activity": [
             0,
             0,
-            0,
             1,
+            0,
             0,
             0,
             0
@@ -78,16 +78,16 @@
           "last_msg": "런북: cto-stakehouse SSO 전환(12/23) — 만료 시 우회 금지·재로그",
           "branch": "master",
           "activity": [
-            2,
             0,
             1,
+            0,
             0,
             0,
             0,
             0
           ],
           "commits_7d": 3,
-          "commits_30d": 6
+          "commits_30d": 5
         },
         {
           "name": "metadium-explorer-stack",
@@ -95,16 +95,16 @@
           "last_msg": "fix(nginx): mainnet API gw offset 상한 100,000 → 10,000 — 12/22 크롤러 ",
           "branch": "master",
           "activity": [
-            3,
             0,
             1,
             0,
             0,
             0,
+            0,
             0
           ],
-          "commits_7d": 5,
-          "commits_30d": 66
+          "commits_7d": 4,
+          "commits_30d": 65
         },
         {
           "name": "company-page",
@@ -848,16 +848,16 @@
           "last_msg": "log: biz evidence lookup reply, mail checks 12/25-12/26",
           "branch": "mini-jsong",
           "activity": [
-            2,
             23,
             16,
             9,
             3,
             2,
-            1
+            1,
+            0
           ],
-          "commits_7d": 56,
-          "commits_30d": 288
+          "commits_7d": 54,
+          "commits_30d": 286
         },
         {
           "name": "etri-dataspace-2.1",
