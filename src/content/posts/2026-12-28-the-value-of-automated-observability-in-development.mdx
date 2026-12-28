@@ -1,0 +1,52 @@
+---
+title: "The Value of Automated Observability in Development"
+date: "2026-12-28"
+lang: en
+excerpt: "Engineering Log: The Value of Automated Observability in Development  As a CTO and engineer with over two decades of experience, I’ve learned that the..."
+---
+
+# Engineering Log: The Value of Automated Observability in Development
+
+As a CTO and engineer with over two decades of experience, I’ve learned that the most dangerous blind spot in any project—whether it's a complex blockchain infrastructure at **CPLABS** or a personal side project—is the lack of visibility into one's own velocity and activity. 
+
+Today’s work was a "chore" in the git sense, but it represents a broader philosophy I hold regarding **Automated Observability**. I spent some time updating the dashboard data for my personal engineering hub (`jsong1230.github.io`). While the diff looks like a simple JSON update, it reflects a system I've built to track my technical footprint across multiple repositories.
+
+### The Technical Implementation: Data-Driven Dashboards
+
+The core of today's change was updating `src/data/dashboard.json`. For those who aren't familiar, I use an automated pipeline to aggregate commit history, activity spikes, and repository status into a single JSON file, which then feeds into my personal dashboard.
+
+Looking at the diff:
+```json
+-  "generated_at": "2026-12-26T23:00:01.800Z",
++  "generated_at": "2026-12-27T23:00:01.451Z",
+...
++        {
++          "name": "jsong1230.github.io",
++          "last_date": "2026-12-27",
++          "last_msg": "Auto-generate weekly recap",
++          "commits_7d": 16,
++          "commits_30d": 71
++        },
+```
+
+The "problem" being solved here isn't a bug in the code, but the "decay of information." In a fast-paced environment, it is incredibly easy to lose track of which modules are stagnating and which are evolving. By automating the `generated_at` timestamp and the `activity` arrays, I create a living document of my technical focus.
+
+### Engineering Insights: Why This Matters
+
+You might ask, *"Why automate a JSON file for a personal blog?"* 
+
+Throughout my career, especially while leading engineering teams at **CPLABS**, I've seen how "manual reporting" leads to bias and inaccuracy. When we rely on memory or manual logs to track progress, we tend to overemphasize the "loud" wins and ignore the "quiet" maintenance.
+
+By treating my personal development activity as **telemetry data**, I gain three things:
+
+1.  **Velocity Tracking:** I can see exactly how many commits were pushed in the last 7 vs 30 days. For instance, seeing `commits_30d: 429` for the `claude-agent` repo tells me exactly where my intellectual curiosity and effort are currently concentrated.
+2.  **Context Recovery:** The `last_msg` field acts as a breadcrumb trail. When I return to a project after a week of focusing on DID or Web3 architecture, the dashboard tells me exactly where I left off.
+3.  **Accountability:** There is a psychological trigger when you see a `0` in your activity array. It pushes you to maintain a consistent rhythm of contribution.
+
+### Closing Thoughts
+
+Whether you are managing a global blockchain node network or a simple static site, the principle remains the same: **If you cannot measure it, you cannot manage it.** 
+
+Today's update was small, but it ensures that my "technical mirror" is up to date. It allows me to step back from the code and look at my trajectory from a high-level architectural perspective.
+
+Stay curious, and keep automating.
