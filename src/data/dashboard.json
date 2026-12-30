@@ -1,19 +1,70 @@
 {
-  "generated_at": "2026-12-29T23:00:01.958Z",
+  "generated_at": "2026-12-30T23:00:01.477Z",
   "machines": [
     {
       "name": "gram-jsong",
       "repos": [
         {
+          "name": "heritageradio",
+          "last_date": "2026-12-31",
+          "last_msg": "[main] chore(infra): 운영 ECS Container Insights 끄기 + 대시보드 태스�",
+          "branch": "dev",
+          "activity": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "commits_7d": 2,
+          "commits_30d": 7
+        },
+        {
+          "name": "claude-agent",
+          "last_date": "2026-12-31",
+          "last_msg": "12/31: year-change timetable check request sent to h-main",
+          "branch": "gram-jsong",
+          "activity": [
+            5,
+            1,
+            0,
+            3,
+            3,
+            11,
+            6
+          ],
+          "commits_7d": 32,
+          "commits_30d": 398
+        },
+        {
+          "name": "metadium-explorer-stack",
+          "last_date": "2026-12-30",
+          "last_msg": "chore(nginx): prod frontend.conf 정본을 902bbbaa 로 — ExaSearchBot(mainnet",
+          "branch": "master",
+          "activity": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "commits_7d": 1,
+          "commits_30d": 57
+        },
+        {
           "name": "jsong1230.github.io",
-          "last_date": "2026-12-29",
+          "last_date": "2026-12-30",
           "last_msg": "Auto-generate daily posts",
           "branch": "main",
           "activity": [
             2,
+            3,
+            3,
             2,
-            3,
-            3,
             2,
             2,
             0
@@ -22,55 +73,21 @@
           "commits_30d": 69
         },
         {
-          "name": "claude-agent",
-          "last_date": "2026-12-29",
-          "last_msg": "12/29: caion-ir-watch cron period extended to March 2027",
-          "branch": "gram-jsong",
-          "activity": [
-            6,
-            5,
-            1,
-            0,
-            3,
-            3,
-            0
-          ],
-          "commits_7d": 27,
-          "commits_30d": 419
-        },
-        {
           "name": "booksummary",
-          "last_date": "2026-12-29",
-          "last_msg": "docs: 세션 시작 문서 정리(CLAUDE.md·history.md 분리), 잘못 바뀐 C",
+          "last_date": "2026-12-30",
+          "last_msg": "docs: Shorts 스프린트 2 판독·선정 기준 재검증, 수요 게이트 1,",
           "branch": "main",
           "activity": [
             1,
-            1,
             0,
             1,
             0,
             3,
+            1,
             0
           ],
           "commits_7d": 6,
           "commits_30d": 28
-        },
-        {
-          "name": "heritageradio",
-          "last_date": "2026-12-24",
-          "last_msg": "[admin] chore(build): w35 주차 빌드 드라이버 (2027-01-04~01-10)",
-          "branch": "dev",
-          "activity": [
-            1,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "commits_7d": 1,
-          "commits_30d": 6
         },
         {
           "name": "validator",
@@ -86,25 +103,8 @@
             0,
             0
           ],
-          "commits_7d": 1,
+          "commits_7d": 0,
           "commits_30d": 5
-        },
-        {
-          "name": "metadium-explorer-stack",
-          "last_date": "2026-12-23",
-          "last_msg": "fix(nginx): mainnet API gw offset 상한 100,000 → 10,000 — 12/22 크롤러 ",
-          "branch": "master",
-          "activity": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "commits_7d": 1,
-          "commits_30d": 65
         },
         {
           "name": "company-page",
@@ -844,20 +844,20 @@
       "repos": [
         {
           "name": "claude-agent",
-          "last_date": "2026-12-29",
-          "last_msg": "notes: biz meeting minutes, January patent annuity decision, logs 12/29",
+          "last_date": "2026-12-30",
+          "last_msg": "log: KP25041 grace-period evidence, attorney reply review 12/30",
           "branch": "mini-jsong",
           "activity": [
-            9,
             3,
             2,
             1,
             0,
             1,
+            5,
             5
           ],
-          "commits_7d": 21,
-          "commits_30d": 289
+          "commits_7d": 17,
+          "commits_30d": 283
         },
         {
           "name": "etri-dataspace-2.1",
@@ -891,7 +891,7 @@
             0
           ],
           "commits_7d": 0,
-          "commits_30d": 5
+          "commits_30d": 2
         },
         {
           "name": "Carebit",
