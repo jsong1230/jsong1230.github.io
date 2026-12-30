@@ -1,0 +1,47 @@
+---
+title: "The Discipline of Visibility: Automating the Developer Dashboard"
+date: "2026-12-30"
+lang: en
+excerpt: "The Discipline of Visibility: Automating the Developer Dashboard  As a CTO and engineer with over two decades in the trenches—spanning the early days ..."
+---
+
+# The Discipline of Visibility: Automating the Developer Dashboard
+
+As a CTO and engineer with over two decades in the trenches—spanning the early days of decentralized systems to the current convergence of Web3 and AI—I’ve learned that one of the most underrated tools in a lead engineer's arsenal is **visibility**.
+
+Whether you are managing a large-scale infrastructure at **CPLABS** or maintaining a personal ecosystem of repositories, the ability to quantify activity and track momentum is crucial. Today’s update to my personal dashboard might look like a simple JSON change on the surface, but it represents a broader philosophy on "Developer Observability."
+
+### The Work: Synchronizing the Pulse
+
+Today's commit was a routine but essential update to `dashboard.json`. While the diff shows a series of integer changes and timestamp updates, this is the result of an automated pipeline that aggregates activity across my various projects, including `claude-agent`, `booksummary`, and `heritageradio`.
+
+```json
+-  "generated_at": "2026-12-28T23:00:01.604Z",
++  "generated_at": "2026-12-29T23:00:01.958Z",
+```
+
+At first glance, updating a `generated_at` field seems trivial. However, for someone who manages multiple high-context streams—ranging from AI agent orchestration to DID (Decentralized Identity) research—having a single source of truth for "where my focus is" prevents the cognitive overload that often plagues senior engineers.
+
+### Technical Decisions: Data-Driven Reflection
+
+I chose a JSON-based static data approach for this dashboard rather than a complex real-time database. Why? Because developer activity doesn't need millisecond latency; it needs **consistency and low overhead**. 
+
+By automating the collection of `commits_7d` and `commits_30d`, I can identify patterns in my productivity. For instance, looking at the `claude-agent` repo:
+- **Commits 30d:** 419
+- **Recent Activity:** A high density of commits focused on cron period extensions and sync progress.
+
+This data tells a story. It shows a transition from "active feature development" to "stability and maintenance." In a professional setting at **CPLABS**, this is the exact kind of telemetry we use to determine if a project is in the "hyper-growth" phase or the "hardening" phase.
+
+### Engineering Insights: The "Paper Trail" of Progress
+
+One interesting part of today's diff is the update to the `booksummary` and `claude-agent` last messages. We see a shift toward documentation and session organization:
+
+> `docs: 세션 시작 문서 정리(CLAUDE.md·history.md 분리)...`
+
+This highlights a critical insight from my 20 years of experience: **Code is only as good as its documentation.** As we integrate more AI agents into our workflow, the "context window" becomes our most precious resource. Separating `CLAUDE.md` (for agent instructions) from `history.md` (for human audit trails) is a strategic decision to reduce noise and improve the precision of AI-assisted development.
+
+### Closing Thoughts
+
+Many engineers view "chore" commits as noise. I view them as the heartbeat of a project. Whether it's a massive enterprise deployment or a personal GitHub page, the discipline of maintaining a dashboard ensures that you are steering the ship based on data, not just feeling.
+
+Stay curious, keep automating, and always keep your telemetry clean.
