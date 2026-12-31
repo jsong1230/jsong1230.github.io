@@ -1,0 +1,56 @@
+---
+title: "Infrastructure Optimization and Year-End Stability Checks"
+date: "2026-12-31"
+lang: en
+excerpt: "[Dev Log] Infrastructure Optimization and Year-End Stability Checks  As we wrap up the year, the focus of a CTO isn't just on new features, but on \"hy..."
+---
+
+# [Dev Log] Infrastructure Optimization and Year-End Stability Checks
+
+As we wrap up the year, the focus of a CTO isn't just on new features, but on "hygiene"—cleaning up technical debt, optimizing costs, and ensuring that the transition to a new calendar year doesn't trigger any legacy bugs. Today was a perfect example of this balance.
+
+## 1. Cost Optimization: Pruning CloudWatch Container Insights
+
+One of the most common "hidden" costs in AWS environments is CloudWatch. While **ECS Container Insights** provides deep visibility, it can become an expensive luxury if you aren't utilizing the high-resolution metrics it generates.
+
+Upon reviewing our monitoring usage at **CPLABS**, I discovered that we were paying for a full suite of Container Insights metrics, yet we were only utilizing a single widget on our dashboard to track the number of running tasks. 
+
+### The Technical Decision
+The cost for these active metrics was approximately **$34/month**. While that seems small, in a scaled infrastructure, these "micro-leaks" add up. I decided to disable `containerInsightsV2` and replace the paid metric with a clever use of a free standard metric.
+
+**The "Hack": Using SampleCount as a Proxy**
+Instead of using the paid `RunningTaskCount` from the `ECS/ContainerInsights` namespace, I switched to the `CPUUtilization` metric from the standard `AWS/ECS` namespace and changed the statistic to `SampleCount`.
+
+```typescript
+// From this (Paid):
+namespace: 'ECS/ContainerInsights',
+metricName: 'RunningTaskCount',
+
+// To this (Free):
+namespace: 'AWS/ECS',
+metricName: 'CPUUtilization',
+statistic: 'SampleCount',
+period: Duration.minutes(1),
+```
+
+**Insight:** Since every running task reports its CPU utilization every minute, the *number of samples* collected in a one-minute window is effectively equal to the number of running tasks. This allows us to maintain the exact same visibility on our dashboard while reducing our monthly AWS bill.
+
+## 2. Year-End Stability: The "Year-Change" Timetable Check
+
+The transition from December 31st to January 1st is a notorious period for software bugs—especially those involving date calculations, caching, and hardcoded year strings.
+
+I spent a significant portion of the day coordinating with the team to validate the `heritageradio` timetable API. The primary concern was whether the API would correctly transition from 2026 to 2027 without manual intervention.
+
+**Key Findings:**
+- **The Bug:** Initial tests showed the API was returning "Thursday" for Jan 1st (it should be Friday).
+- **The Analysis:** This was a known issue where some logic was still referencing a fixed 2026 registry. However, because the system uses `today.year` for live calls, it was determined that the system would "self-correct" at 00:00 on January 1st.
+- **The Verdict:** Since the voice-live service uses the `/now` endpoint (which is unaffected), no emergency deployment was required. We opted for a scheduled regular deployment to clean up the hardcoded registries.
+
+## 3. Engineering Reflections
+
+Today's work highlights two pillars of senior engineering: **Cost-Awareness** and **Risk Mitigation**.
+
+1.  **Don't blindly enable "Insights":** Many managed services offer "Insights" or "Advanced Monitoring" that are easy to toggle on but expensive to maintain. Always audit your dashboards to see if you are actually *looking* at the data you are *paying* for.
+2.  **The Edge Case of Time:** Year-end transitions are the ultimate edge case. Whether it's a leap year or a simple year rollover, always verify how your system handles the "zero hour."
+
+As I update my personal dashboard and close out the year's logs, it's satisfying to see the infrastructure leaner and the system stability confirmed. Ready for 2027.
